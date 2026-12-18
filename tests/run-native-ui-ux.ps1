@@ -1,8 +1,8 @@
-param([string]$Tag='SOURCE_2',[string]$RootURI='',[string]$Probe='native-ui-ux-probe.js')
+param([string]$Tag='SOURCE_2',[string]$RootURI='',[string]$Probe='native-ui-ux-probe.js',[string]$LocationFile='native-workspace-test-location.json')
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 if(!$RootURI){$RootURI=([Uri]((Join-Path $root 'src')+[IO.Path]::DirectorySeparatorChar)).AbsoluteUri}
-$location=[IO.File]::ReadAllText((Join-Path $root 'native-workspace-test-location.json'))|ConvertFrom-Json
+$location=[IO.File]::ReadAllText((Join-Path $root $LocationFile))|ConvertFrom-Json
 $profilePath=[IO.Path]::GetFullPath($location.profile)
 $fixtureRoot=[IO.Path]::GetDirectoryName($profilePath)
 if([IO.Path]::GetFileName($fixtureRoot) -notmatch '^researchannotator-native-workspace-[A-Za-z0-9]+$' -or [IO.Path]::GetFileName($profilePath) -ne 'profile' -or [IO.Path]::GetFullPath($location.addon) -ine (Join-Path $profilePath 'extensions\researchannotator@pino')){throw 'Refusing a non-isolated native test profile'}

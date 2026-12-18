@@ -70,7 +70,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     const labels = { publicationTitle: "Publication title", authors: "Authors", year: "Publication year", citation: "Source citation",
         page: "PDF page number", text: "Annotation content", color: "Semantic color label", comment: "Native Comment", tags: "Native Tags",
         global: "Global fields", colorFields: "Color-specific fields", globalManual: "Global manual fields", globalAI: "Global AI fields",
-        colorManual: "Color-specific manual fields", colorAI: "Color-specific AI fields", omitEmpty: "Omit empty fields" };
+        colorManual: "Color-specific manual fields", colorAI: "Color-specific AI fields", relationships: "Accepted research relationships (optional)", omitEmpty: "Omit empty fields" };
     const checkbox = (parent, key, label, checked) => {
         const wrap = doc.createElement("label"), input = doc.createElement("input"); input.type = "checkbox";
         input.dataset.include = key; input.checked = checked; wrap.append(input, doc.createTextNode(label)); parent.appendChild(wrap);
@@ -84,7 +84,7 @@ window.addEventListener("DOMContentLoaded", async () => {
         resetContent();
         status("Simplified content selected. Preview, then save configuration and update the existing note to retain its identity.");
     });
-    if(incoming?.config)for(const input of doc.querySelectorAll("[data-include]"))input.checked=incoming.config.include[input.dataset.include]!==false;
+    if(incoming?.config)for(const input of doc.querySelectorAll("[data-include]"))input.checked=input.dataset.include==='relationships'?(incoming.config.include.relationships===true||incoming.config.filter?.type==='network'&&incoming.config.include.relationships!==false):incoming.config.include[input.dataset.include]!==false;
     const showKind = () => {
         if(!modeTouched&&!editing&&!incoming&&!networkSelection)$('mode').value=$('kind').value==='pdf'?'auto':'manual';
         $("fieldLabel").hidden = $("valuesLabel").hidden = $("kind").value !== "field";
@@ -150,7 +150,7 @@ window.addEventListener("DOMContentLoaded", async () => {
                 setStep(3);editing = config; incoming=null;networkSelection=null;$("note-guide").open=true; $("title").value = config.title || "Research Notes"; $("mode").value = config.mode;
                 $("kind").value = ["explorer","network","evidence"].includes(config.filter?.type) ? "pdf" : config.filter?.type || "pdf";
                 if (config.sourceScope) await load();
-                for (const input of doc.querySelectorAll("[data-include]")) input.checked = config.include[input.dataset.include] !== false;
+                for (const input of doc.querySelectorAll("[data-include]")) input.checked = input.dataset.include==='relationships'?(config.include.relationships===true||config.filter?.type==='network'&&config.include.relationships!==false):config.include[input.dataset.include] !== false;
                 if (config.filter?.fieldID) { $("field").value = config.filter.fieldID; fieldValues(); }
                 for (const node of $("values").options) node.selected = config.filter?.values?.includes(node.value) || false;
                 for (const node of $("colors").options) node.selected = config.filter?.colorIDs?.includes(node.value) || false;

@@ -3,6 +3,7 @@
 .DS_Store
 /DEVELOPMENT-BUILD-*.json
 /NATIVE_*.json
+/NATIVE_*.json.*
 /REFINEMENT_*.json
 /RELIABILITY_*.json
 /BETA_*.json
@@ -20,3 +21,11 @@
 /*.before-*
 /*.candidate*
 /*.tmp
+/acceptance-private-location.txt
+
+/tools/__pycache__/
+
+/tests/p0-*.tmp
+/tests/ae-enable-relationships.tmp
+
+/tests/__pycache__/

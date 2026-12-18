@@ -14,7 +14,7 @@ startup = async function (params) {
             if (!Zotero.DataDirectory.dir.includes('researchannotator-native-workspace-')) throw Error('Not isolated');
             const { AddonManager } = ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
             const addon = await AddonManager.getAddonByID('researchannotator@pino');
-            report.checks.installedAndActive = addon?.isActive && addon.version === '2.43.0-beta.1';
+            report.checks.installedAndActive = addon?.isActive && addon.version === params.version;
             await until(() => Zotero.getMainWindow()?.document.getElementById('annota-tb-chat'), 'toolbar');
             const main = Zotero.getMainWindow();
             report.checks.threeToolbarButtons = ['researchannotator-tb-workspace', 'researchannotator-tb-review', 'annota-tb-chat']
@@ -49,6 +49,13 @@ startup = async function (params) {
             const logo = prefs.document.getElementById('researchannotator-settings-logo');
             await until(() => logo.complete && logo.naturalWidth > 0, 'packaged icon');
             report.checks.packagedSettingsLogo = logo.naturalWidth === 96;
+            const integrationInput=prefs.document.querySelector('[aria-label="Authorized native client name"]');
+            if(integrationInput){
+                prefs.document.getElementById('annota-tab-data').click();await pause(200);prefs.resizeTo(1100,900);integrationInput.closest('details').open=true;integrationInput.scrollIntoView({block:'center'});await pause(500);
+                const canvas=prefs.document.createElementNS('http://www.w3.org/1999/xhtml','canvas');canvas.width=prefs.innerWidth;canvas.height=prefs.innerHeight;
+                const bitmap=await prefs.docShell.browsingContext.currentWindowGlobal.drawSnapshot(new prefs.DOMRect(0,0,prefs.innerWidth,prefs.innerHeight),1,'rgb(255,255,255)');canvas.getContext('2d').drawImage(bitmap,0,0);bitmap.close();
+                const blob=await new Promise(resolve=>canvas.toBlob(resolve));const file=PathUtils.join(UI_UX_SCREENSHOTS,'integration-settings.png');await IOUtils.write(file,new Uint8Array(await blob.arrayBuffer()));report.screenshot=file;
+            }
             originalPalette = JSON.parse(JSON.stringify(AnnotaPalette.ensure()));
             originalGlobals = Annota.getGlobalFields();
             Annota.saveGlobalFields([]);

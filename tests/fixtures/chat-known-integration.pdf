@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 172 >>
+stream
+70 300 180 120 re S
+BT /F1 12 Tf 72 700 Td (Synthetic protocol: plasma for 5 minutes at 30 W.) Tj 0 -24 Td (Figure 1 is a synthetic rectangular software-test region.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 167 >>
+stream
+BT /F1 12 Tf 72 700 Td (Synthetic method: impedance at 10 Hz and 20 mV.) Tj 0 -24 Td (Temperature and replicate count are not reported in this synthetic source.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000470 00000 n 
+0000000596 00000 n 
+0000000814 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+884
+%%EOF

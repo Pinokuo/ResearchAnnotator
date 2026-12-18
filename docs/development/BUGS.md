@@ -1,3 +1,160 @@
+# Final owner verification of P0/P1 (2026-12-18)
+
+Owner confirms repaired A/B sections and qualified directions are correct, D is
+excluded, native evidence navigation and preserved content work. The uncertain
+paragraph's extra A after contradiction: is intentional retained uncertainty;
+no further cleanup requested. P0 no-growth is physically accepted. P1 separate
+pending/history and Show active relationship visibility are accepted, but physical
+navigation with that action was not independently verified; retain that limitation.
+Live security returned 403 integration_disabled then native 401, exactly one call
+each, no retry/renewal/reauthorization/write. See TESTING.md for restoration evidence.
+
+# P0 repeated relationship sections after second acceptance (2026-12-18)
+
+Confirmed live: A grew from 432 to 437 relationship headings; B had one. Test 3
+storage contains exactly one accepted B-to-A support edge and one accepted C-to-A
+contradiction edge, with D-to-A pending. No duplicate scientific edge storage.
+The original isolated application was closed normally to contain growth.
+
+Cause: relationship headings were not recognized by the shared semantic reconciler
+after editor normalization removed wrapper attributes. Changed generated output
+exited the unchanged-map fast path, retaining old sections as user tails and appending
+new ones. Save notifications sustained the loop. Prior five-repeat tests never
+combined actual editor normalization with accepting a second relationship.
+
+Exact old packaged-candidate reproduction: native editor save, then second accepted
+synthetic edge, then four refreshes produced six sections. Corrected shared ownership
+recognition passes the same workflow, 100 refreshes and 100 more after actual restart.
+A's backed-up 437-section repair preview produces one section, preserving one edited
+uncertain paragraph verbatim. Do not delete that retained paragraph automatically.
+
+P1: acceptance previously removed the pending row without selecting its active edge.
+Now it selects/focuses that edge, keeps confirmation next to the list and provides
+Show active relationship in reviewed history. No change to approval decisions.
+
+# Targeted Network refinements (2026-12-18)
+
+Owner confirms live Network acceptance passed, including idempotency, navigation
+and manual acceptance of B supports A. Two other Test 3 proposals remain pending.
+No successful ChatGPT acceptance was repeated for this refinement.
+
+Confirmed presentation deficiencies: duplicate endpoint/supporting references and
+crowded actions. Shared clickable excerpts, consolidated roles and secondary action
+disclosures address these while retaining confirmations and direct Accept/Reject.
+
+Ordinary PDF notes lacked a relationship renderer; accepted storage was working.
+Added a small opt-in extension using existing compilation and scheduling. Ordinary
+notes remain unchanged by default. The new candidate was tested separately, not
+installed over A-E; no A-E records, permissions or note settings were changed.
+
+# Test 3 relationship preview investigation (2026-12-18)
+
+Original failed request ra-test3-network-v1 could not be recovered from available
+bounded tunnel events or private daemon logs. Request bodies are intentionally
+omitted and preview attempts do not enter the apply journal. The user's summary is
+not treated as a complete payload. Its exact failing validation condition remains
+unresolved; do not label it a confirmed model, serialization or identity bug.
+
+A closest valid relationship-only preview against the existing native fixture
+succeeds both before and after the correction: records=[], B-result to A-result
+supports/direct-support; C-result to A-result contradicts/contradiction; D-method to
+A-method related/alternative-methodology. It issues a digest with three proposals
+and five exact native evidence references. This rules out a general relationship-
+only handling failure and proves current scope/identity resolution for this form;
+it does not establish what the original submitted request contained.
+
+Confirmed deficiencies: the endpoint flattened every validation error to generic
+400, the adapter discarded response details, and the general contract did not
+explicitly explain annotation endpoints for supports/contradicts or placement of
+qualifications outside the exact enum. Add safe static error codes/paths and clearer
+guidance; retain all scientific/scope checks. Validate endpoint binding to resolved
+authorized evidence before any writable-target lookup, avoiding out-of-scope
+existence probes. Unknown internal errors remain masked; no raw request/body/stack
+logging is added. No scientific judgment is inferred from successful preview.
+
+# Organization audit after live Tests 2A/2B (2026-12-17)
+
+User confirms core normal ChatGPT creation/write/note/citation/preservation tests
+passed; the reported 0% quota change is an observation, not a usage guarantee.
+Poor placement is consistent with staged prompts targeting the existing Yellow
+caption and a seed with reusable fields configured only on Yellow, plus native
+creation's default color when none is specified. This is not proof of the model's
+reasoning. The bridge does not force the category with most fields; its own create
+contract requires explicit colorID. No automatic scientific classification exists.
+
+Confirmed contract gap: global versus color scope and configured descriptions were
+omitted even though storage/write applicability already supported them. Metadata
+and guidance are corrected; existing A-E content is not reorganized or recolored.
+Schema management remains unavailable and rejects unknown definitions/options.
+The two indexed caption references have no unique exact native match: safe page
+fallback remains. No protected fields, authored prose or native identities were
+rewritten to improve presentation.
+
+# Evidence preparation blocker (2026-12-17)
+
+Confirmed: preview required real passage/native identities, but the MCP adapter
+exposed no passage enumeration or current-value inspector. Hidden saved values
+made safe replacement planning unclear. Also, native batch annotation dry-run
+exists internally but was not exposed as a public tool. The initial assumed
+zotero_create_annotations name was rejected in actual automated testing; the new
+scoped planner reuses that implementation rather than duplicating it. A fixture
+initially used PDF points; the native helper correctly rejected these because its
+inputs are normalized page fractions. Instructions/tests now use that convention.
+
+Fixed preparation gaps with scoped evidence/value discovery, shared local-index
+queuing and an always-no-write native planner. The bridge still rejects arbitrary
+coordinates and invented IDs. Figure planning before creation is supported; final
+bridge validation of an uncreated native figure is not. Do not describe a draft
+figure plan as scientifically verified or a committed annotation reference.
+
+# Grant client-binding finding (2026-12-17)
+
+Confirmed live preflight 403: the current, unexpired grant contained exactly A-D,
+but clientName was Zotero MCP. The saved isolated native credential maps to one
+native key record named ResearchAnnotator synthetic acceptance preflight. The
+adapter forwards key/server headers; Zotero resolves appName from its key record,
+not a caller-provided client header. Exact comparison correctly rejected it.
+Renewal creates a new grant ID/expiry/scope from current selection and the entered
+client name; it cannot infer the name chosen in an earlier native consent dialog.
+The UI default obscured the stale association. Neither expiry nor caching caused
+this incident: grant lookup reads the preference on every request.
+
+Corrections: saved-client initialization and explicit binding/expiry status in the
+existing UI; machine-readable disabled/expired/mismatch responses after native
+authentication; bounded allowlisted adapter diagnostics. No wildcard, automatic
+client rebinding, automatic authorization, generic-write fallback or relaxed scope.
+The user must explicitly correct the name and renew A-D. E remains excluded.
+
+A restart also revealed an installed Zotero update to 10.0.11. Its compiled native
+server.js and server_localAPI.js syntax trees match official 10.0.10 source exactly
+(ignoring source positions/literal raw spelling); formatting explains file diffs.
+Only this audited version was added to the existing allowlist. Native negative
+credential/server/forged-client checks pass. Other unverified versions fail closed.
+The initial full test run caught an obsolete unsupported-version fixture using
+10.0.11; that case now uses still-unverified 10.0.12 with the same rejection assertions.
+
+# Native ChatGPT integration development findings (2026-12-17)
+
+- Confirmed: native MCP annotations and ResearchAnnotator fields used separate
+  write paths; no extension bridge existed. Added bounded native-authorized ingestion.
+- Confirmed: JSON import refreshed fields without scheduling managed notes. Shared
+  completion now refreshes Automatic PDF/research notes, preserving other modes.
+- Confirmed synthetic citation defects: rectangle unions crossed unrelated gaps;
+  conflicting page metadata was accepted. Corrected/versioned geometry and page
+  validation. The originally reported real-paper incident remains unverified.
+- Found in actual native testing: Zotero trims trailing highlight whitespace;
+  exact untrimmed comparisons created duplicates on reanalysis. Match that specific
+  normalization and require exact geometry/identity; ambiguous matches are rejected.
+- Confirmed: transport exceptions could lose their cause and show HTTP ?. Timeout,
+  connection, explicit missing model and generic 404 now have distinct guidance.
+- Native server debug logs expose request details at verbose levels. Added narrow,
+  reversible privacy hooks for integration/authorization traffic; no upstream files
+  are modified. Other native debugging may still contain library data.
+
+All fixes are development-only and subject to live ChatGPT acceptance. No public
+beta replacement, main-profile write, tunnel change, commit or push was performed.
+See [architecture](ARCHITECTURE.md) and [verification](TESTING.md).
+
 
 ## Documentation investigation findings (2026-11-22)
 

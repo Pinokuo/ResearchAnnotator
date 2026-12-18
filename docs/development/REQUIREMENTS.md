@@ -1,3 +1,87 @@
+# Finalized synthetic acceptance and real-paper gate (2026-12-18)
+
+Owner confirms the synthetic scientific/security workflow complete; TESTING.md is
+the authoritative final evidence record. Preserve the intentionally retained
+additional A in the uncertain contradiction paragraph. Do not silently clean it.
+Show active relationship is visible; owner physical navigation remains unverified.
+No further features, main installation or release are authorized by finalization.
+
+## Minimal separately authorized real-paper acceptance
+
+1. Obtain explicit approval identifying two representative papers/PDF attachment
+   keys, selected library, allowed data transfer destination/provider and permitted
+   writes. Prefer an isolated copy with the user's actual semantic definitions;
+   do not install into or write the main profile by implication.
+2. Back up the approved data/settings and discover existing semantic category IDs,
+   names, persistent/category fields, descriptions/options and current manual values.
+   Do not hardcode color meanings or create definitions/options unnecessarily.
+3. Begin read-only: extract a distributed protocol with units/conditions, results
+   and limitations. Choose relevant text evidence and an image/figure; verify exact
+   original locations and select appropriate existing categories and image fields.
+4. Produce one non-mutating preview covering new annotation category selection,
+   persistent/category-specific assignments, precise citations and a scientifically
+   qualified cross-paper relationship (direct/partial/conflicting/alternative or
+   insufficient evidence). Preserve all completed/manual values and authored notes.
+5. Pause for explicit preview/apply approval. Any native consent and selected-PDF
+   grant must be manual, limited to the named isolated targets. Apply once, inspect
+   native text/figure positions, values/notes and relationship review. Do not treat
+   successful validation as scientific verification or automatically accept edges.
+6. Verify one replay does not duplicate data, inspect Show active relationship
+   physically, then revoke permissions and restore using preserved backups. Report
+   exact results/limitations; stop on any preservation, scope or location failure.
+
+No real paper is authorized yet. The first user action is to name the papers and
+approve that limited scope; existing revoked synthetic permissions stay revoked.
+
+# P0 managed relationship section invariants (2026-12-18)
+
+Exactly one owned Research relationships section and one entry per applicable
+accepted edge must survive native editor normalization, a second acceptance,
+repeated notifications and restart. Reconcile through stable ownership links,
+not removable wrapper attributes. Preserve uncertain/user content and ordinary
+quotes. Repair only after backup, retaining existing restoration support and IDs.
+Acceptance must visibly locate the active edge and retain history navigation.
+
+# Targeted accepted-relationship usability (2026-12-18)
+
+Evidence excerpts open native evidence directly with keyboard focus and existing
+publication/page metadata. Deduplicate presentation only, retaining stored roles
+and provenance. Keep reasoning, conditions and uncertainty prominent. Accept/Reject
+remain direct; secondary editing/deletion retains existing confirmations.
+
+Ordinary managed notes optionally include accepted relationships, default off.
+Use related publication, directional labels and precise native evidence links.
+Pending/rejected proposals never appear. Reuse existing Network storage, managed
+reconciliation and refresh scheduling. Honor Automatic/Manual/Static policies,
+stable identities, authored content, Comments and structured values. Preserve legacy
+Network-note inclusion unless explicitly excluded. Never automatically grant
+permissions or accept a proposal.
+
+# Native ChatGPT integration milestone (2026-12-17)
+
+Implemented in an uncommitted 2.44.0-dev.1 development candidate: optional scoped
+native-authenticated ingestion; shared JSON-import/field-save note refresh;
+validated inline evidence; safe creation/reuse and durable partial receipts;
+existing Network review integration; selected-source indexing and actionable
+transport errors. Existing data, custom fields, semantic layouts, Comments/Tags,
+AI triggers, note modes/identities/content/destinations, graph, portability and
+manual/local workflows remain authoritative. No new paid provider, database,
+background service, toolbar or workspace tab is introduced.
+
+External writes require native authorization plus a revocable local selected-PDF
+field grant. Relationship proposals and expected-value replacements require separate
+opt-ins. No delete/move/settings/PDF/file/command interface exists. New scientific
+relationships require review; conceptual support and alternative methods must not
+become unsupported direct confirmation/contradiction. See [architecture](ARCHITECTURE.md)
+and [acceptance evidence](TESTING.md).
+
+Still gated: normal ChatGPT/Secure Tunnel activation and acceptance, an expressly
+approved main-profile paper, real-paper citation/protocol/figure verification,
+other native versions/platforms and publication. No commit, push or public release
+is authorized. The existing public beta/update feeds remain unchanged.
+
+---
+
 ## Public beta milestone (2026-11-22)
 
 The 2.43.0-beta.1 milestone supersedes the prior deletion-regeneration policy: intentional managed-note deletion persists a management tombstone until explicit Recreate / Resume management. Add inline palette actions and packaged logo; per-note color order with explicit one-time rebuilds in all modes; previewed native highlight color mapping with persistent jobs, recoverable journals and conflict-aware Undo. Preserve structured data and PDF bytes; never import embedded annotations automatically or generate AI during mapping. See BETA_READINESS.md, INSTALLATION.md and CHANGELOG.md for current behavior and compatibility.

@@ -66,7 +66,8 @@ var AnnotaNetwork = {
         const item=await AnnotaData.annotation(library.libraryID,entity.key);
         const status=!item?'unavailable':item.deleted?'deleted':entity.kind==='annotation'&&!item.isAnnotation?.()||entity.kind==='publication'&&!item.isRegularItem?.()?'invalid':'available';
         if(required&&status!=='available')throw Error('Source '+entity.key+' is '+status);
-        return {entity,item,status,label:item?(entity.kind==='annotation'?(item.annotationText||item.annotationComment||'Annotation').slice(0,220):item.getDisplayTitle?.()||item.getField?.('title')||item.key):entity.key};
+        let publication='',pageLabel='';if(status==='available'&&entity.kind==='annotation'){pageLabel=item.annotationPageLabel||'';const pdf=await Zotero.Items.getAsync(item.parentID),parent=pdf?.parentID?await Zotero.Items.getAsync(pdf.parentID):null;publication=parent?.getDisplayTitle?.()||'';}
+        return {entity,item,status,publication,pageLabel,label:item?(entity.kind==='annotation'?(item.annotationText||item.annotationComment||'Annotation').slice(0,220):item.getDisplayTitle?.()||item.getField?.('title')||item.key):entity.key};
     },
     async writable(entity){const resolved=await this.resolve(entity,{required:true}),library=AnnotaData.resolveLibrary(entity.library);if(library.editable===false)throw Error('Library is read-only');return resolved;},
     checkRevision(previous,expected){if(previous&&expected!==undefined&&previous.revision!==expected)throw Error('Network data changed. Reload before saving.');},
@@ -148,11 +149,34 @@ var AnnotaNetwork = {
         if(items.size>5000)throw Error('Narrow this evidence scope to at most 5000 annotations');
         return {annotations:[...items.values()],pdfs:[...pdfs.values()],publications:publications.size};
     },
+    async publicationSupplement(compiled,config,items){
+        if(config.include?.relationships!==true)return compiled;
+        const refs=new Map(),add=ref=>refs.set(this.identity(ref),ref),pdfs=new Map();
+        for(const item of items){if(!item?.isAnnotation?.()||item.deleted)continue;add(this.ref(item));if(!pdfs.has(item.parentID))pdfs.set(item.parentID,await Zotero.Items.getAsync(item.parentID));}
+        if(config.scope?.type==='pdf'){const lib=AnnotaData.resolveLibrary(config.library),pdf=await AnnotaData.annotation(lib.libraryID,config.scope.key);if(!pdf||pdf.deleted)throw Error('Relationship note source unavailable');pdfs.set(pdf.id,pdf);}
+        for(const pdf of pdfs.values()){if(!pdf||pdf.deleted)throw Error('Relationship note source unavailable');const parent=pdf.parentID?await Zotero.Items.getAsync(pdf.parentID):null;if(parent?.isRegularItem?.())add(this.ref(parent));}
+        const relations=new Map();for(const ref of refs.values()){const list=this.relationships(ref,{limit:200});if(list.total>200)throw Error('Too many relationships for a compact note section');for(const rel of list.records)relations.set(rel.id,rel);}
+        if(relations.size>200)throw Error('Too many relationships for a compact note section');
+        const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),blocks=[];
+        const append=(id,title,body)=>{const html='<div data-ra-entry="'+escape(id)+'"><h2><a href="zotero://select/library?researchannotator-entry='+encodeURIComponent(id)+'">'+escape(title)+'</a></h2>'+body+'</div>';compiled.generated[id]=html;blocks.push(html);};
+        if(relations.size)append('relationships:heading','Research relationships','');
+        for(const rel of [...relations.values()].sort((a,b)=>a.id.localeCompare(b.id))){
+            const outgoing=refs.has(this.identity(rel.source)),other=outgoing?rel.target:rel.source,type=this.state().types[rel.type],label=rel.direction==='symmetric'||outgoing?type.label:type.inverse;
+            const info=await this.resolve(other,{required:true});let publication=info.publication||info.label;
+            let body='<p><strong>'+escape(publication)+'</strong></p><p>'+escape(rel.explanation).replace(/\n/g,'<br/>')+'</p>';
+            if(rel.conditions)body+='<p><strong>Conditions:</strong> '+escape(rel.conditions)+'</p>';if(rel.uncertainty)body+='<p><strong>Uncertainty:</strong> '+escape(rel.uncertainty)+'</p>';
+            const evidence=new Map([rel.source,rel.target,...rel.supporting,...rel.provenance?.supportingEvidence||[]].map(ref=>[this.identity(ref),ref]));const links=[];
+            for(const ref of evidence.values()){const resolved=await this.resolve(ref,{required:true});links.push('<a href="'+escape(await this.sourceLink(ref))+'">'+escape([resolved.publication,resolved.pageLabel?'Page '+resolved.pageLabel:'',resolved.label].filter(Boolean).join(' \u00b7 '))+'</a>');}
+            body+='<p>'+links.join('<br/>')+'</p>';append('relationship:'+rel.id,label,body);
+        }
+        compiled.html=[compiled.html,...blocks].filter(Boolean).join('\n<hr>\n');return compiled;
+    },
     async supplement(compiled,config){
         const filter=config.filter,escape=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
         let relationships=[],question;
         if(filter.entity)relationships=this.relationships(filter.entity,{type:filter.relationshipType,limit:200}).records;
         else{const data=await this.evidence(filter,config.sourceScope),ids=new Set(),refs=[...data.annotations.map(item=>this.ref(item)),...(filter.questionID?this.state().questions[filter.questionID].evidence.map(e=>e.entity):[])];for(const pdf of data.pdfs){const parent=pdf.parentID?await Zotero.Items.getAsync(pdf.parentID):null;if(parent?.isRegularItem?.())refs.push(this.ref(parent));}for(const ref of refs){const list=this.relationships(ref,{type:filter.relationshipType,limit:200});if(list.total>200)throw Error('Evidence has more than 200 relationships; narrow the note selector');for(const rel of list.records)if(!ids.has(rel.id)){ids.add(rel.id);relationships.push(rel);if(relationships.length>500)throw Error('Narrow the note scope to at most 500 relationships');}}}
+        if(config.include?.relationships===false)relationships=[];
         if(filter.questionID)question=this.state().questions[filter.questionID];
         if(relationships.length>500)throw Error('Note scope exceeds 500 relationships; choose a narrower topic or question');
         const blocks=[];const append=(id,html)=>{html=html.replace(/<h[23]>([\s\S]*?)<\/h[23]>/,'<h2><a href="zotero://select/library?researchannotator-entry='+encodeURIComponent(id)+'">$1</a></h2>');const block='<div data-ra-entry="'+escape(id)+'">'+html+'</div>';blocks.push(block);compiled.generated[id]=block;};

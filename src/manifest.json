@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "ResearchAnnotator",
-  "version": "2.43.0-beta.1",
+  "version": "2.44.0-dev.1",
   "description": "Research workflow tools for organizing Zotero PDF annotations, research metadata, and synchronized paper notes.",
   "author": "Pino",
   "icons": {

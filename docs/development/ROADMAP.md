@@ -1,3 +1,53 @@
+# Finalized development phase: synthetic acceptance complete (2026-12-18)
+
+Owner-reported live synthetic scientific/security acceptance is complete, including
+repaired A/B notes and independent 403 integration_disabled / 401 native revocation.
+Uncertain authored text remains intentionally preserved. Physical Show active
+relationship navigation remains unverified by the owner despite automated coverage.
+Pre-acceptance isolated settings/XPI and stopped tunnel state restored; original
+MCP config and synthetic data preserved, revoked authorizations remain revoked.
+Final candidate 124214-711 is archived unchanged. See TESTING.md for exact evidence.
+
+Next: separately authorized real-paper acceptance per REQUIREMENTS.md. No main
+installation, merge, release, update-feed change or automatic permission grant.
+Only the dedicated development branch is authorized for this finalization push.
+
+# P0 repair checkpoint (2026-12-18)
+
+A-E's second acceptance exposed normalized relationship ownership failure. Growth
+was contained by normal exit. A repaired from 437 sections to one, B remains one;
+one uncertain edited paragraph is preserved for owner review. Test 3 review states
+remain B supports A accepted, C contradicts A accepted, D relates to A pending.
+Corrected candidate 124214-711 passes native normalization/second-edge/restart
+stability and adds acceptance confirmation/active-history navigation. Revocation
+remains paused for physical reinspection. No main-profile testing, commit or push.
+
+# Targeted Network refinement checkpoint (2026-12-18)
+
+Implemented locally: compact shared relationship cards and optional accepted
+relationships in ordinary managed notes. Native verification uses a separate
+synthetic profile. Active A-E remains on its previous verified candidate with
+Test 3's accepted edge and two pending proposals intact. No additional live
+ChatGPT tests, permission changes, commit, push or publication occurred.
+
+Remaining gates: scoped and native authorization revocation, final security/release
+review and separately approved real-paper acceptance. New-annotation semantic and
+image-field selection remain deferred to real-paper tests. Main-profile testing
+requires separate approval. Existing published beta and backups remain unchanged.
+
+# Current development checkpoint: native ChatGPT integration (2026-12-17)
+
+2.44.0-dev.1 implements the optional scoped bridge, shared managed-note completion,
+evidence/navigation corrections, existing Network review integration and selected
+source/error reliability work. No redesign or separate AI service/database.
+
+Isolated native and direct MCP evidence is recorded in [TESTING.md](TESTING.md).
+Next gates: owner review, approved isolated normal ChatGPT/tunnel activation,
+full source-grounded acceptance, then separate approval for one main-profile paper.
+Real Pang protocol/figure and Zhang/Boehler claims remain unverified. Recommend
+considering 2.44.0-beta.1 only after those gates; no release or push is authorized.
+Production Readiness work and the published 2.43.0-beta.1 artifact remain preserved.
+
 ## Public beta milestone (2026-11-22)
 
 The 2.43.0-beta.1 milestone supersedes the prior deletion-regeneration policy: intentional managed-note deletion persists a management tombstone until explicit Recreate / Resume management. Add inline palette actions and packaged logo; per-note color order with explicit one-time rebuilds in all modes; previewed native highlight color mapping with persistent jobs, recoverable journals and conflict-aware Undo. Preserve structured data and PDF bytes; never import embedded annotations automatically or generate AI during mapping. See BETA_READINESS.md, INSTALLATION.md and CHANGELOG.md for current behavior and compatibility.

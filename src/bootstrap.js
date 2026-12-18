@@ -1866,13 +1866,14 @@ _renderManagedAnnotationEntry(item, { libraryID, metadata, colorLabels, pdfLinkB
                 value: this.fieldDisplayValue(field, structuredValues[field.name]).trim()
             }));
 
+        const evidenceHTML = value => typeof AnnotaEvidence !== "undefined" ? AnnotaEvidence.html(value,item) : escapeHTML(value);
         const structuredFieldsHTML = structuredFields
             .map(field => {
                 const label = escapeHTML(field.label);
                 const value = field.value;
 
                 if (field.type === "ai") {
-                    return `<p><strong>${label}:</strong> ${value ? this.aiFieldHTML(field, value) : "Not generated yet"}</p>`;
+                    return `<p><strong>${label}:</strong> ${value ? (typeof AnnotaEvidence !== "undefined" && value.includes("[[evidence:") ? evidenceHTML(value) : this.aiFieldHTML(field, value)) : "Not generated yet"}</p>`;
                 }
                 if (field.type === "check") {
                     return `<p><strong>${label}:</strong> ${value ? "☑ Checked" : "☐ Not checked"}</p>`;
@@ -1881,7 +1882,7 @@ _renderManagedAnnotationEntry(item, { libraryID, metadata, colorLabels, pdfLinkB
                     return `<p><strong>${label}:</strong> ${value ? escapeHTML(value) : "Not selected"}</p>`;
                 }
                 return value
-                    ? `<p><strong>${label}:</strong> ${escapeHTML(value)}</p>`
+                    ? `<p><strong>${label}:</strong> ${evidenceHTML(value)}</p>`
                     : "";
             })
             .filter(Boolean)
@@ -2063,7 +2064,8 @@ async _syncPaperResearchNoteNow(annotation) {
         /(<h2\b[^>]*>)([\s\S]*?)<\/h2>/i, `$1${index + 1}. $2</h2>`));
     const separator = '\n<hr style="border:0;border-top:1px solid #b0b0b0;margin:10px 0;">\n';
     const generated = Object.fromEntries(entries.map((entry, i) => [entry.key, numberedEntries[i]]));
-    let content = managed ? managed.preparePDF(note, annotations, managedConfig, numberedEntries.join(separator), generated)
+    const compiled = managedConfig?.include.relationships===true?await AnnotaNetwork.publicationSupplement({html:numberedEntries.join(separator),generated},managedConfig,annotations):{html:numberedEntries.join(separator),generated};
+    let content = managed ? managed.preparePDF(note, annotations, managedConfig, compiled.html, generated)
         : this._replaceManagedResearchEntries(note.getNote() || "", numberedEntries.join(separator));
     if (managed) content = managed.stamp(content,managedConfig,annotations);
     const snapshot = managed ? { ...managedConfig, noteKey: note.key, generated, content,
@@ -2861,7 +2863,7 @@ async handleResearchMetadata(id) {
         try {
             const item = await Zotero.Items.getAsync(id);
             if (!item?.isAnnotation?.() || item.deleted || item.library?.editable === false) return;
-            if (this.captureEvidence?.handles(item)) return;
+            if (this.captureEvidence?.handles(item) || this.integration?.ownsCreation(item)) return;
             const color = this.keyForItem(item);
             const schema = this.annotationFields(color);
             if (!schema.length) return;
@@ -4316,6 +4318,7 @@ async handleResearchMetadata(id) {
 			element.textContent = AnnotaCardFields.fieldState(item, field).running ? "Generating..." : "Not generated yet";
 			return;
 		}
+		if (typeof AnnotaEvidence !== "undefined" && String(value).includes("[[evidence:")) { AnnotaEvidence.render(element,String(value),item); return; }
 		const html = this.aiFieldHTML(field, value);
 		element.replaceChildren();
 		const stack = [element], doc = element.ownerDocument;
@@ -4938,7 +4941,12 @@ async handleResearchMetadata(id) {
 			});
 		}
 		catch (e) {
-			let status = e && e.xmlhttp ? e.xmlhttp.status : "?";
+            if(!e?.xmlhttp || !Number(e.xmlhttp.status)){
+                const timedOut=/timeout|timed out/i.test(String(e?.name||'')+' '+String(e?.message||''));
+                const err=new Error(timedOut?'Provider request timed out after '+Math.round(timeout/1000)+' seconds. Check that the service and selected model are available; retry explicitly.':'Provider connection failed. Check that the configured service is running and the endpoint is reachable.');
+                err.status=0;err.code=timedOut?'timeout':'connection-failed';throw err;
+            }
+            let status=Number(e.xmlhttp.status);
 			let raw = "";
 			try { raw = e.xmlhttp ? e.xmlhttp.responseText : ""; } catch (e2) {}
 
@@ -4956,7 +4964,7 @@ async handleResearchMetadata(id) {
 
 			// Targeted guidance for the two most common Ollama failures.
 			if (prov === "ollama") {
-				if (/not found/i.test(msg)) {
+				if (/model.*(?:not found|does not exist)/i.test(msg)) {
 					msg += " — pick an installed model in Preferences → ResearchAnnotator "
 						+ "(tags matter: « llama3.1:8b », not « llama3.1 »).";
 				}
@@ -4967,6 +4975,8 @@ async handleResearchMetadata(id) {
 			// Use the status attached to the error for retry decisions instead
 			// of depending on message wording: status 401 is structured
 			// information rather than a localized string.
+            if(status===404&&!/model.*(?:not found|does not exist)/i.test(msg))msg="Endpoint returned HTTP 404. Verify the provider URL/path and selected model availability.";
+            if(typeof AnnotaData!=="undefined")msg=AnnotaData.redact(msg);
 			let err = new Error("API (HTTP " + status + ") " + msg);
 			err.status = (typeof status === "number") ? status : 0;
             if (err.status === 429) {
@@ -6263,6 +6273,8 @@ verified =
                 wrapper.appendChild(control);
             }
 
+            control._evidenceWrapper=wrapper;
+            if(typeof AnnotaEvidence!=='undefined')AnnotaEvidence.preview(wrapper,values[field.name],item);
             colorFieldInputs[field.name] = control;
             control.disabled = !!annotation.readOnly || item.library?.editable === false;
             if (control.setDisabled) control.setDisabled(control.disabled);
@@ -6293,6 +6305,7 @@ verified =
         const saved = AnnotaCardFields.get(item)?.values || {};
         for (const field of this.annotationFields(this.keyForItem(item))) {
             const control = colorFieldInputs[field.name]; if (!control) continue;
+            if(field.type!=='ai'&&control._evidenceWrapper&&typeof AnnotaEvidence!=='undefined')AnnotaEvidence.preview(control._evidenceWrapper,saved[field.name],item);
             if (field.type === "ai") {
                 this.renderAIField(control, field, saved[field.name], item);
                 if (control._retry) AnnotaCardFields.updateFieldRetry(control._retry, item, field);
@@ -7434,6 +7447,8 @@ async function startup({ id, version, rootURI }) {
                 AnnotaNetwork.install();
                 Services.scriptloader.loadSubScript(rootURI+'research-chat.js');
                 await AnnotaResearchChat.install();
+                Services.scriptloader.loadSubScript(rootURI+'evidence.js');
+                Services.scriptloader.loadSubScript(rootURI+'integration.js'); AnnotaIntegration.install();
                 Services.scriptloader.loadSubScript(rootURI+'color-mapper.js'); AnnotaColorMapper.install();
                 Services.scriptloader.loadSubScript(rootURI+'evidence-capture.js'); AnnotaEvidenceCapture.install();
                 Services.scriptloader.loadSubScript(rootURI+'research-chat-ui.js'); AnnotaResearchChatUI.install();
@@ -7506,6 +7521,7 @@ function onMainWindowUnload({ window }) {
 }
 
 async function shutdown() {
+    if(typeof AnnotaIntegration!=='undefined')await AnnotaIntegration.stop();
     if(typeof AnnotaNetwork!=='undefined')AnnotaNetwork.stop();
     if(typeof AnnotaChatWindow!=="undefined")await AnnotaChatWindow.stop();
     if(typeof AnnotaWorkspace!=="undefined")AnnotaWorkspace.stop();

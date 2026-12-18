@@ -1,3 +1,309 @@
+# Final integration boundaries (2026-12-18)
+
+Scoped native integration and additive MCP adapter remain optional development
+functionality. No connector, public service or credential store is added by the
+extension. The accepted synthetic route reused an existing operator-owned secure
+tunnel; finalization stopped it and restored its original stopped state/config.
+Native authorization is checked before the client-bound, selected-PDF, expiring
+ResearchAnnotator grant. Live revocation independently returned 403
+integration_disabled, then native 401 without a separate code. No fallback or
+reauthorization occurred. Revoked synthetic grants/keys remain absent after restore.
+
+Verified native compatibility is Zotero 10.0.10/10.0.11 with the audited native auth
+surface and MCP 0.17.5 / FastMCP 4.2.9; other versions fail closed for integration.
+Existing ordinary extension workflows remain independent. Evidence locations and
+citation existence establish traceability, not scientific truth or comparability.
+Normal ChatGPT category/new-image assignment still needs actual-paper acceptance.
+
+# P0 relationship ownership correction (2026-12-18)
+
+Relationship ownership must survive Zotero editor serialization, not just unchanged
+compiler output. The shared entry reconciler previously recognized annotation=
+headings and otherwise required data-ra-entry wrappers. Zotero removes these
+wrappers. An unchanged generated-map fast path masked the missing ownership rule
+until the second accepted edge changed compilation. Orphaned old sections became
+retained tails, new sections appended, and note-save notifications repeated growth.
+
+The shared reconciler now recognizes known researchannotator-entry heading links,
+consumes repeated occurrences of the same owned entry and matches only exact known
+body blocks. Unknown/edited content remains verbatim. It neither replaces the whole
+note nor deduplicates arbitrary paragraphs/quotes. No Network-store change is needed.
+Recovery uses a private full-profile/data backup and the existing managed-note-repair
+backup payload/repairBackup restoration mechanism. Stable note/edge IDs are retained.
+
+Acceptance navigation reuses the existing active-relationship view: source selection,
+matching page, focused card, persistent confirmation next to the active list. Reviewed
+assessments provide Show active relationship; pending actions remain separate.
+
+# Compact relationships and opt-in publication notes (2026-12-18)
+
+Accepted and pending relationship cards share identity-based evidence presentation.
+Clickable, underlined native buttons reuse existing navigation; publication/page
+metadata appears when available. Grouped role labels preserve provenance while
+removing repeated references visually. Native details/summary controls hold
+secondary actions; pending Accept/Reject remain direct.
+
+Dedicated Network notes already supported relationships; ordinary publication
+notes did not. The small extension adds include.relationships (default false for
+ordinary notes). Legacy Network notes retain inclusion when this flag is absent,
+and support explicit exclusion. publicationSupplement reads the existing accepted
+edge store and emits stable managed blocks, directional labels, qualifications
+and native evidence links. The same edge is rendered in both publication notes
+without duplicate storage. Pending/rejected suggestions are never included.
+Rendering is bounded to 200 relationships per compilation.
+
+Existing compilation, reconciliation, backups and incomplete-data safeguards remain
+authoritative. The existing Network-change scheduler now refreshes opted-in
+Automatic PDF notes through the shared synchronizer. Manual requires explicit
+update; Static remains frozen. No new storage or synchronization service is added.
+
+# Relationship validation diagnostics (2026-12-18)
+
+Preview remains non-mutating and relationship-only input explicitly uses records:[].
+Supports/contradicts require annotation endpoints with actual native annotation
+keys and native evidence for both endpoints. Related/alternative-methodology may
+also use annotations. type is the active configured type ID; kind is one exact
+scientificKinds enum. Qualified direct support is kind=direct-support with caveats
+in conditions/uncertainty, not a new enum. No new relationship engine or automatic
+acceptance is introduced; apply still uses the existing review queue.
+
+Endpoint validation errors now expose a static allowlisted code and optionally a
+bounded numeric evidence[i]/relationships[i] path. Codes distinguish invalid_schema,
+invalid_target, unresolved_evidence, conflicting_location, scope_rejected, invalid
+relationship type/kind/endpoints and masked validation_failed. Scope checks do not
+reveal whether unauthorized targets exist. The adapter forwards only known codes
+and safe paths using its own static messages; it never forwards arbitrary internal
+error text or body properties. Native authentication/client grant denials remain
+unchanged. Body logging stays suppressed, so failed preview payload recovery is
+not guaranteed. Do not enable raw HTTP logging to troubleshoot a scientific payload.
+
+# Semantic schema exposure and placement guidance (2026-12-17)
+
+Existing annotationFields() combines global/persistent fields and color-specific
+fields. Storage keeps globalValues separate from valuesByID for each color;
+recoloring retains global values. Highlight and image schemas already differ.
+Semantic labels/IDs/hex, types/options and current-value discovery already existed.
+The confirmed exposure defect was dropping field.scope, descriptions and configured
+AI instructions in describe/discovery. A shared fieldDefinition adapter now
+preserves these properties (scope=global/color, persistent boolean, bounded
+configured description/hint and AI instructions); discovery adds the annotation's
+configured semantic category. No new field model or inference/classification is
+introduced. Global definitions repeat under applicable categories with the same
+stable ID; they are not separate fields to create.
+
+Contract guidance now distinguishes definitions from values, directs category
+choice by configured meaning rather than hue/field count, recommends relevant
+annotation placement and minimal repetition, and leaves irrelevant fields empty.
+It does not enforce a universal scientific template. Schema mutation endpoints do
+not exist: allowlists and configured field/option validation continue rejecting
+new/renamed/reassigned definitions. Suggestions remain user-reviewed proposals in
+normal configuration. Existing expected-value replacement permissions remain intact.
+
+Citations should use existing exact native keys when available. The accepted
+caption contains one native and two indexed references; neither indexed reference
+has a unique text-and-geometry-identical native equivalent. Do not silently change
+these references or protected values. Existing note URLs for indexed passages
+remain labeled page navigation. Interactive previews may use verified coordinates;
+that does not make a page URL an exact native link. No renderer rewrite or automatic
+metadata migration is performed for scientific reorganization.
+
+# Scoped evidence preparation update (2026-12-17)
+
+The bridge could resolve indexed passage IDs but did not expose discovery or
+current structured values. Native MCP has create_annotations(dry_run=True)
+inside its implementation, but that batch helper is not a public tool in this
+installed profile. Two additive tools now expose the missing preparation paths:
+researchannotator_evidence and researchannotator_plan_annotations. Existing tools
+and write contracts remain compatible. Neither preparation tool applies research
+writes or grants permissions.
+
+The evidence endpoint is protected by the same native-client binding and local
+PDF grant. It returns paginated native references, exact current values by granted
+field ID (including false/arrays and explicit exists flags), and current shared
+Chat-index passage IDs resolved through AnnotaEvidence. Stale passages are omitted.
+index:true explicitly queues the existing persistent local index job with no
+embeddings/AI. Exact locations require reader geometry; page-only locations are
+honestly labeled and remain ineligible for precise highlight creation.
+
+The planner first checks that same PDF grant, then delegates to the existing MCP
+annotation helper with dry_run=True and existing=skip, unconditionally. Its page
+number is 1-based; rectangle inputs are normalized displayed-page top-left
+[x,y,width,height] fractions in 0..1. Existing layout inspection is required;
+geometry feasibility is not proof that a region scientifically supports a claim.
+No supplied rectangle becomes an authorized bridge evidence identity. After an
+explicit native creation, read back its real key before final structured preview.
+There is no new atomic figure-create-plus-fields transaction in this correction.
+Complete no-write drafts can include figure plans, but final bridge preview cannot
+claim an uncreated figure as committed supporting evidence. This limitation is
+intentional and must be visible to the user.
+
+Multiselect values remain arrays of exact configured option strings, without
+duplicates. Select is one option string, checkbox is boolean. New categorical
+choices must first be configured in the existing UI. No silent option/schema
+creation or overwrite of existing values is introduced.
+
+# Grant identity diagnostics update (2026-12-17)
+
+Native client identity remains Zotero request.apiKey.appName, populated by native
+key authentication. MCP authorization accepts an explicit app_name and persists it;
+the bridge does not substitute a fixed adapter label. Local grant creation binds
+exactly the UI-entered clientName. Renewal replaces the grant rather than changing
+the native key. savedGrant() exposes the local stored grant to settings; grant()
+continues rejecting expired grants. Neither result is cached. There is no separate
+enabled flag: a valid, current stored grant enables access.
+
+After native authentication, grantDenial() distinguishes integration_disabled,
+integration_expired and native_client_mismatch. Only the authenticated mismatch
+response includes bounded expected/authenticated client labels. The adapter accepts
+only these known codes and labels, never arbitrary diagnostic keys. Native missing
+credentials are reported before adapter dispatch, and native revoked/invalid keys
+remain 401. Client labels cannot replace credential authentication. Settings reuse
+the saved name and explain exactly which association renewal will bind.
+
+The native-version allowlist now also includes audited Zotero 10.0.11: both entire
+native HTTP/local-authorization syntax trees match official 10.0.10. Native invalid
+key, wrong-server and forged-client rejection were verified on the updated runtime.
+This does not imply full cross-platform or scientific acceptance on that version.
+
+# Native ChatGPT integration development candidate (2026-12-17)
+
+Status: implemented on development/chatgpt-evidence-20261213, not committed or
+published. Runtime version 2.44.0-dev.1. Normal ChatGPT/Secure Tunnel and main-profile
+acceptance remain approval-gated. The public 2.43.0-beta.1 XPI/feed are unchanged.
+
+## Data flow and confirmed causes
+
+Native Zotero MCP writes enter Zotero's annotation database and notify the existing
+reader/note handlers. ResearchAnnotator values live separately in AnnotaCardFields.
+MCP 0.17.5 has no native tool for that store. This explains why highlights appeared
+but written structured content previously required an import.
+
+Manual JSON import also wrote the store and refreshed views without requesting
+managed-note updates. AnnotaData.notifyStructuredChanges now completes both paths:
+coalesced PDF updates through _syncPaperResearchNote and cross-publication updates
+through refreshAutomatic. Automatic modes update; Manual reports pending; Static
+and intentional deletion remain protected. The existing reconciliation, incomplete
+-data guards, note identities, destinations and authored blocks remain authoritative.
+
+The bridge adapts bounded field patches into existing saveValues/writeStore,
+library/annotation resolution, import inspection/validation and pre-import backup
+primitives. The file importer retains its reviewed merge/replace/recovery journal;
+its full-state/settings replacement interface is not exposed remotely. No second
+field database or note compiler is introduced. Concurrent imports are blocked
+while an integration batch runs; ordinary field writes retain expected-value CAS.
+
+## Optional authorization boundary
+
+integration.js registers POST /api/researchannotator/v1 on Zotero's existing
+loopback server. All operations, including describe/status, invoke native local
+write-key authentication and instance-ID checks. An additional local eight-hour
+grant binds the native client name, one library, selected PDF keys and configured
+field IDs. Relationship proposals and expected-value replacement are separate,
+default-off permissions. Revocation/expiry and cross-library mismatch fail closed.
+No remote action can grant permissions or replace settings.
+
+This version-sensitive integration is deliberately enabled only on verified Zotero
+10.0.10 and adapter/MCP 0.17.5. Older/unverified versions retain ordinary extension
+features while the external endpoint stays unavailable. No public listener or new
+background service is started. Adapter registration adds four tools to the same
+MCP application and delegates transport/authentication/lifecycle to the original
+CLI. Installed MCP files and live tunnel settings are not patched.
+
+Native Zotero 10.0.10 verbose logs include request headers/bodies/responses. Three
+reversible, path-scoped RequestHandler hooks omit these details for the integration
+and local-authorization endpoints. They surround synchronous logging sites only;
+global diagnostics are restored before any asynchronous yield. The endpoint fails
+closed when required native auth/privacy hooks are unavailable. Other native
+Zotero diagnostics may still contain library information; do not share raw profiles
+or unredacted debug logs. No credentials are exported in integration results.
+
+The adapter uses the existing credential provider, a fixed loopback target, no
+proxy/redirect following, bounded responses and no automatic write retries. It
+must be activated explicitly; it does not change the running server on import.
+
+## Contracts, persistence and conflicts
+
+The describe response supplies applicable field/category definitions, relationship
+types, limits and the version-1 request contract. Preview performs no research
+mutation. Apply requires its SHA-256 preview digest and rechecks target state;
+status returns a bounded receipt, never an unrestricted database dump.
+
+Requests use stable caller IDs, exact library/PDF/annotation/field identities,
+typed assignments and native/indexed evidence references. Unknown properties,
+HTML, commands, paths, unconfigured values, ambiguous targets and oversized data
+are rejected. Limits: 256 KiB, 50 records, 100 evidence references, 24 relationship
+proposals. Existing values are retained unless the owner separately enables
+replacement and the caller supplies an explicit matching expected value.
+
+Optional infrastructure.ingestion journals use the existing atomic infrastructure
+store/recovery mechanism. Annotation keys are reserved before native creation;
+checkpoints distinguish partial native/field success. Identical retries reuse
+receipts; changed content under the same ID is rejected. Matching native highlights
+are reused by exact text/location, allowing only Zotero's observed boundary
+whitespace trim. Multiple exact matches require an explicit annotation key. Native
+creations are retained on downstream failure; known deleted creations are not
+silently recreated. A controlled native field-save failure and subsequent Zotero
+restart/resume are tested. No paid field-generation job is queued for bridge-owned
+creations; existing explicit AI and Automatic/Manual preferences are retained.
+
+Record.evidence stores validated reference snapshots. Record.fieldSources retains
+external-analysis request/evidence provenance, marked unreviewed. Ordinary edits
+clear stale external attribution for changed fields. These optional metadata keys
+travel with existing research records; no destructive migration is required.
+Local operation journals and grants are not portable authority: journals are
+excluded from portable exports, grants are local non-portable preferences. Native
+annotation/field data, Network and existing backup/restore remain the source of truth.
+
+## Evidence and scientific interpretation
+
+Inline syntax is [[evidence:ID|readable label]]. Shared rendering creates links only
+from validated native identities, escapes labels/text and accepts no supplied URL
+or executable HTML. Managed notes, AI/read-only fields and manual-field supporting
+previews reuse this renderer; Explorer uses the existing field form. A claim may
+reference several text/figure/table annotations across papers in the same library.
+Existing native text and image annotations need no local Chat index. New bridge
+text-highlight creation requires verified indexed reader locations; otherwise use
+existing MCP verified creation and send its read-back annotation identity.
+
+Native annotation references navigate through Zotero's annotation ID. Indexed
+passages without a native annotation use verified positions in interactive field
+previews; exported/native-note URLs honestly provide page navigation. Missing or
+changed source/location metadata fails safely. Page index and printed label stay
+separate. No permanent highlight is created just to navigate.
+
+The synthetic citation defect was an unconstrained rectangle union across separate
+text regions. Merging now requires adjacent glyphs in the same horizontal band.
+Conflicting page metadata is rejected. Geometry version 2 distinguishes corrected
+locations; older cached/history geometry becomes page-only until re-indexed. The
+original real-paper incident remains unverified; these fixes do not prove its cause.
+
+Network reuses publication/annotation nodes, relationship types, storage and review.
+Source and target require native supporting evidence. Common themes are distinct
+from claim support; indirect support/alternative methods cannot be mislabeled as
+direct support or contradiction. All new external relations enter the existing
+review queue and become graph edges after review. Reprocessing deduplicates them.
+Conditions, uncertainty and external provenance remain in that existing model.
+Citation existence/geometry never constitutes scientific verification. The actual
+Pang protocol/figures and Zhang/Boehler examples have not been re-read in this work.
+
+## Related local Chat reliability
+
+Questions automatically index missing/stale selected attachment/publication/
+collection sources through the existing persistent Chat job and serialized indexer,
+then retrieve. At most 20 PDFs auto-index; broader scopes require narrowing or
+explicit indexing. No automatic whole-library scan, embedding request or model
+installation occurs. Keyword-only retrieval remains independent of embeddings;
+external MCP ingestion of native annotations remains independent of this index.
+
+Transport errors now distinguish timeout/connection failure instead of HTTP ?.
+Explicit model-not-found responses get model guidance; generic 404 points to endpoint
+verification. The historical un-loaded-model incident is not labeled a compatibility
+bug. Existing provider/cancellation/retry controls remain authoritative.
+
+See [verification](TESTING.md) and [user workflow](../user-guide.md#development-only-normal-chatgpt-integration).
+
+---
+
 ## Public beta milestone (2026-11-22)
 
 The 2.43.0-beta.1 milestone supersedes the prior deletion-regeneration policy: intentional managed-note deletion persists a management tombstone until explicit Recreate / Resume management. Add inline palette actions and packaged logo; per-note color order with explicit one-time rebuilds in all modes; previewed native highlight color mapping with persistent jobs, recoverable journals and conflict-aware Undo. Preserve structured data and PDF bytes; never import embedded annotations automatically or generate AI during mapping. See BETA_READINESS.md, INSTALLATION.md and CHANGELOG.md for current behavior and compatibility.

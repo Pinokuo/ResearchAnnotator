@@ -1,3 +1,566 @@
+# Final live synthetic acceptance and restoration (2026-12-18)
+
+This is the final acceptance checkpoint; earlier pending/blocked entries below are
+historical evidence, not the current status. The owner confirms live normal ChatGPT
+scientific and security acceptance is complete. No completed scientific/regression
+workflow was repeated for finalization.
+
+| Acceptance item | Actual evidence / limitation |
+| --- | --- |
+| Notes | Owner physically verified one relationship section each in A/B; A has Supported by B and Contradicted by C; B has Supports A; pending D excluded. |
+| Evidence | Owner verified relationship links open the correct native highlights. |
+| Preservation | Structured/manual values, native Comments, manual limitations, authored paragraphs and note identities preserved. The uncertain paragraph has an additional A after contradiction: and is intentionally retained without cleanup. |
+| Review UI | Owner verified separate pending/history views and visible Show active relationship. Physical navigation with that action was NOT independently verified; automated Edge/native checks passed. |
+| Scoped revocation | Exactly one live describe call returned HTTP 403, code integration_disabled. |
+| Native revocation | Exactly one live describe call returned HTTP 401, message Zotero authorization expired or was revoked. Authorize again explicitly. No separate code returned. |
+| Boundaries | No reauthorization, renewal, retry, new key request or write during revocation. No main-profile installation. |
+
+P0 repair: actual editor normalization plus second acceptance reproduced growth in
+the prior XPI. Shared ownership-link reconciliation fixed it; A repaired 437 to one
+section after backup, B remained one; uncertain content preserved. 536 regression
+and 29 Python cases passed, including native 100-rebuild/real-restart/edit/removal/
+mode checks. Final persistent-confirmation change additionally passed focused real
+Edge and native UI checks. This is distinct from the owner's live verification.
+
+Final candidate ResearchAnnotator-dev-20261218-124214-711.xpi, SHA-256
+760a4eb44acd794e6102ca1e9a991f63396e7295f03715a1f4251f745eef38a2:
+all 49 members match the verified source byte-for-byte. Finalization rechecked the
+allowlist, source bytes, syntax/XML, diff and intended-commit privacy; no rebuild.
+
+Restoration completed through the existing guarded procedure after normal Zotero
+exit. Acceptance tunnel/adapter stopped; ports 8080/23119/23159 closed. Original
+isolated prefs/user.js/XPI restored; original MCP configuration hash unchanged.
+Synthetic database and infrastructure hashes unchanged across restoration; native
+key file stays absent and scoped grant absent. Revoked authorizations were NOT
+restored from backups. Evidence/rollback files remain private outside Git.
+
+Limited read-only main-profile audit found no A-E keys or tested synthetic title
+patterns, no integration candidate and no scoped grant. No full pre-acceptance
+main database baseline exists: do not claim exhaustive historical byte identity.
+Earlier MCP default read-routing exposure is documented below; corrected routing
+and live inventory showed synthetic-only acceptance. No research-data write or
+fixture contamination was identified. Main profile was never launched for testing.
+
+Remaining limitations: real-paper/new-annotation semantic category selection,
+semantic image-field selection, independently observed physical Show active
+relationship navigation, and broader platform/accessibility coverage. Synthetic
+scientific correctness does not validate actual papers or establish model accuracy.
+
+Final uninstrumented A-E restart verified A=1 section (8,328 characters), B=1;
+a later API sample retained the same A length/count. Test 3 has two accepted edges
+(B supports A; C contradicts A) stored once each and D related pending. Seven active
+edges exist in the whole fixture: these two plus five older synthetic test edges.
+No review decision or authorization changed. One uncertain edited paragraph remains
+for physical owner review; it was not silently discarded. Revocation remains paused.
+
+# Original A-E repair verification (2026-12-18)
+
+Full backup after normal closure captured A=437 sections, B=1. The repair preview
+used the shared corrected reconciler and identified one uncertain edited paragraph,
+retained verbatim. Native final-candidate repair passes 11 checks, including 100
+unchanged A rebuilds, one section/two unique edges, original note identity/mode,
+other-note HTML, annotation JSON, fields, Network/grant and no new notes. Full
+profile/data backup plus existing-format managed-note-repair backup remain private.
+Expected stored Test 3 decisions are two accepted and one pending; never reset them.
+
+Repeatable native fixtures: native-managed-relationship-stability-probe.js (actual
+editor save, second acceptance, 100 rebuilds and toggle/modes), followed by
+native-managed-relationship-restart-probe.js (restart, 100 rebuilds, edits/removals).
+Use run-native-ui-ux.ps1 with -LocationFile NATIVE_SCHEMA_LOCATION.json and distinct
+report tags. These scripts guard port 23159 and the separate schema profile; never
+point them at A-E or a real library. They create new synthetic test records.
+The separate native-network-acceptance-navigation-probe.js reuses an existing
+accepted P0 UI synthetic fixture to verify the persistent notice/history navigation.
+
+# P0 second-acceptance and native-editor regression (2026-12-18)
+
+536 Node tests pass, zero failures/skips, with RESEARCHANNOTATOR_PYTHON set to the
+installed interpreter; 29 Python tests pass. An initial advisor-only failure was the
+Windows python3 Store alias, resolved by that existing test configuration. Added
+normalization/second-edge/100-repeat/reloaded-ownership and duplicate-repair tests,
+including uncertain paragraphs, ordinary quotes and user headings. Real Edge fixture
+also verifies acceptance confirmation, active navigation and history action.
+
+Packaged Zotero 10.0.11 separate synthetic fixture: old candidate 103725-776 reproduces
+six sections after actual editor normalization, a second accepted edge and four
+refreshes. Candidate 123251-098 passes native editor plus 100 rebuilds (nine checks),
+then actual restart plus 100 rebuilds/edit/removal/mode tests (ten checks). A subsequent
+UI probe passes five acceptance/navigation checks. Final candidate 124214-711 differs
+only in research-network-workspace.js, keeping confirmation persistent; its actual
+native history/navigation probe passes five checks and its screenshot was inspected.
+The final real-browser regression also passes after this last presentation change.
+
+Final candidate ResearchAnnotator-dev-20261218-124214-711.xpi: 49 allowlisted members,
+SHA-256 760a4eb44acd794e6102ca1e9a991f63396e7295f03715a1f4251f745eef38a2.
+Syntax, XHTML/SVG and diff checks pass. These are automated/native checks, not a
+repeat of successful normal ChatGPT scientific acceptance. Authorization revocation
+is paused until the owner verifies the repaired notes. Main profile stays untouched.
+
+# A-E candidate installation and optional note inspection (2026-12-18)
+
+At the owner's explicit request, after normal isolated Zotero closure, installed
+ResearchAnnotator-dev-20261218-103725-776.xpi in the original A-E fixture. The
+exact installed bytes match SHA-256
+49f722ddb0fddd6045f0e0d902ea9b764721c1a5e0db353aaf158aba218ecd0f.
+Preserved a full private profile/data backup with a consistent SQLite backup,
+previous XPI, launch state and launcher. No grant or credential was changed.
+
+Post-install annotation/note HTML, fields, item data/tags/relations, Network and
+note configuration comparisons passed. One item changed only its internal client
+modification timestamp/version counter; its content was unchanged. Enabled the
+optional relationship setting for existing A/B PDF notes only, preserving both
+Automatic policies. A subsequent native probe passed all 13 preservation checks:
+correct inverse directions, one edge per note, original generated entries/text
+order, native links, other notes, annotation JSON, structured values, Network and
+grant unchanged, with no new notes. No successful scientific test was repeated.
+
+Restored the exact uninstrumented candidate for physical owner inspection. Private
+revocation instructions independently test integration_disabled (403), then native
+credential revocation (401), without regranting between tests. Native authentication
+runs first. Inspection and live revocation remain owner acceptance, not claimed as
+completed. No application development, main-profile change, commit/push/publication.
+
+# Targeted Network refinement verification (2026-12-18)
+
+Final candidate: ResearchAnnotator-dev-20261218-103725-776.xpi, 49 allowlisted members.
+SHA-256: 49f722ddb0fddd6045f0e0d902ea9b764721c1a5e0db353aaf158aba218ecd0f.
+534 Node tests pass with zero failures/skips, including real Edge browser fixtures;
+29 Python tests pass. Package JavaScript checks pass.
+
+Actual isolated Zotero 10.0.11 runs the packaged candidate through the existing
+instrumented harness in the separate semantic-schema fixture on port 23159.
+tests/native-network-presentation-probe.js passes 21 checks: default opt-out,
+directional notes, qualifications, stable identities, single entries, precise native
+links and navigation, authored content, deduplicated presentation, collapsed actions,
+Accept/Reject, keyboard focus, Manual explicit update, Static preservation, Automatic
+edit/removal refresh, five stable repeated synchronizations, pending/rejected
+exclusion and original value preservation. No provider requests or grants.
+
+Inspected actual Gecko screenshots at wide/light and compact/dark window sizes
+(1200x1000 and 850x900): readable underlined evidence, correct arrows/separators,
+publication/page metadata, adjacent Accept/Reject and no clipped relationship text.
+This does not establish screen-reader conformance or macOS/Linux verification.
+New-section restart behavior was not independently retested; existing persistence,
+repair and 100-rebuild tests remain passing. Local ignored evidence:
+NATIVE_UI_UX_NETWORK_PRESENTATION_FINAL_20261218.json and
+ui-ux-screenshots-network_presentation_final_20261218/.
+
+No A-E installation or record changes: it remains on candidate 060441-072. Read-only
+inspection confirms ra-test3-network-v2 has one accepted/two pending proposals;
+the other Zotero processes are child processes, not an open main profile.
+
+Minimum remaining live acceptance: revoke ResearchAnnotator integration access
+locally and verify describe is denied (403), without mutation. Then revoke/clear
+the isolated client's native write authorization in Zotero's existing controls and
+verify native authorization denial (401). Do not automatically renew or reauthorize.
+Do not repeat successful Tests 2A/2B, semantic-schema or Network scientific checks.
+
+# Non-mutating Test 3 Network diagnostics (2026-12-18)
+
+User reports successful B-D indexing, 15 native annotation dry-runs and creations,
+15/15 note links, manual-value/Comment/note/authored-content preservation and zero
+duplicates. These steps were not repeated. Original relationship preview payload
+could not be recovered; its exact failure remains unresolved. A valid equivalent
+relationship-only request using the supplied native keys succeeds on the pre-fix
+bridge and corrected candidate, with three relationships/five exact references.
+
+60 focused tests pass: 59 integration/security cases plus the real-browser Network
+regression. All 29 Python tests pass. New cases assert safe HTTP reason codes for
+excluded scope, conflicting page and unresolved passage; endpoint-kind/enum errors;
+relationship-only preview without research/queue mutation; no unauthorized endpoint
+lookup; and masking unknown errors. Older core tests checked rejection conditions,
+but generic live HTTP 400 could not independently identify which branch was reached.
+
+Actual installed adapter/native HTTP suite passes 15 checks, including valid digest,
+five exact native references, all three requested negative reasons, malformed schema,
+invalid in-scope target, unsupported publication support endpoints and invented kind.
+Preservation checks compare all A-E native annotation/note child records, field and
+Network stores, main config and isolated credentials against a NEW snapshot taken
+after Test 3, not the obsolete pre-Test-3 baseline. All match. No apply was called.
+Reproduce with tests/run-network-preview-checks.py and the private acceptance base;
+the diagnostic valid payload is stored locally alongside its result, without keys.
+This is automated native/adapter verification, not a new normal ChatGPT pass.
+
+Candidate ResearchAnnotator-dev-20261218-060441-072.xpi: 49 allowlisted members,
+SHA-256 b0b704ba417e0b67876bfb63593fa572c7c279c34705994ce837f3ad9830107e.
+Installed in the same isolated profile with saved native consent/grant retained.
+No indexing/annotation creation was rerun. No acceptance reset, main-profile change,
+new service, schema expansion, commit, push or publication. Next: one normal ChatGPT
+relationship-only preview using the existing native result/method endpoints; no apply
+until explicitly approved. Scientific qualifications still require human review.
+
+# Live semantic-schema pass and guarded return (2026-12-18)
+
+User confirms normal ChatGPT semantic-schema acceptance passed: configured renamed
+categories, persistent/color fields and evidence-based multiselect usage; both
+manual values preserved; relevant placement; no new schema/options; five preview
+records, six assignments, five exact native references and zero conflicts. No
+research-record modification occurred. New-annotation category selection and image
+field selection were not independently tested; explicitly defer to real-paper
+acceptance rather than another synthetic cycle. This is user-reported live evidence,
+separate from the native/software checks below.
+
+Guarded return completed via normal Zotero File > Exit after the window-close
+request left the schema process running. No force termination was used. A-E
+preservation hashes passed before resumption. The original launcher, read/DB routing
+and credential store are active again; A-E is visible and the schema publication
+is absent. Field-store bytes and original credential file match the pre-switch
+snapshot. A-E native annotation/note child records also match the pre-schema-update
+snapshot. Main MCP configuration remains unchanged and the main profile is closed.
+Existing tunnel liveness/readiness are 200; this is not a new live connector test.
+
+The original A-D scope is correctly recorded but expired; relationship permission
+was enabled and replacement disabled. No grant was renewed automatically. Manual
+renewal must retain the original native-client binding ResearchAnnotator synthetic
+acceptance preflight and exclude E. Use a NEW stable request ID for cross-paper
+acceptance; do not reuse or repeat Test 2B's operation under the renewed grant.
+
+Remaining live work is consolidated: (1) read/compare and preview proposals plus
+non-mutating negative tests; (2) only after explicit plan approval, scoped creation
+of necessary evidence/field writes and pending Network suggestions, then identical
+operation replay/count comparison; (3) manual local-scope and native authorization
+revocation with rejection checks and no automatic reauthorization. Scientific
+support, conflicting conditions and alternative methods need human assessment;
+API validation alone cannot establish scientific correctness. Preserve all existing
+manual values, Comments, Tags, note identity and authored content. No main merge,
+commit, push or publication is authorized. No application change/rebuild was needed.
+
+# Controlled semantic-schema live handoff (2026-12-18)
+
+The existing tunnel/connector is now routed to the separate schema profile, not
+A-E. A-E was closed normally; its database, field store, preferences, saved native
+credential file and private launch-state hashes remain unchanged. The main profile
+is closed and untouched. Native/ResearchAnnotator permission checks confirm zero
+native authorizations and no grant in the schema profile; no automatic grant or
+credential transfer was performed. The original encrypted backup/restoration
+procedure is retained.
+
+A separate private launch directory pins API/SQLite reads and credentials to this
+profile, reusing the existing tunnel identity/key source in memory. Liveness and
+readiness return 200. Actual ChatGPT tool routing remains a user-operated check;
+local health is not reported as live acceptance. The exact uninstrumented existing
+candidate is installed; no rebuild or application change was needed for this switch.
+
+The additional publication Semantic schema acceptance - SYNTHETIC ONLY reuses the
+known synthetic A PDF and has exact method/results/missing-information highlights,
+renamed categories, shared protocol/theme fields, distinct category-specific fields,
+and existing manual protocol/theme values. No extra limitation-specific field was
+created. The previous small schema test publication also remains in this profile;
+only the new acceptance PDF is intended for the manual grant.
+
+Manual handoff: select only that PDF, set native client name Zotero MCP, leave
+relationship/replacement permissions off, and explicitly Allow selected PDFs.
+Then request native consent from normal ChatGPT with the same exact app_name;
+the user must approve it. Run one non-mutating schema/category/placement preview.
+Preserve protected values and leave irrelevant fields empty. Parameter details are
+values within reusable fields; no schema/option mutation or recoloring is requested.
+
+The private Return-To-AE command stops only this tracked tunnel, closes this schema
+profile normally, verifies A-E preservation hashes and resumes the original A-E
+launcher and its original authorization store. It is prepared, not executed until
+the user finishes the live schema test. After returning, consolidate cross-paper
+relationships/idempotency/negative/revocation checks; do not repeat 2A/2B. Expired
+A-E scope requires explicit manual renewal, never automatic grant restoration.
+The quota interruption prevented one launch action; continuation verified setup
+completion, corrected the copied schema launch manifest reference and completed
+the switch without changing the A-E launcher.
+
+# Semantic schema/organization verification (2026-12-17)
+
+525 Node regressions pass, zero skips; 28 Python tests pass. Two added cases cover
+renamed semantic categories, global/color metadata, descriptions/options,
+highlight/image applicability and rejection of schema-management requests/unknown
+fields. Existing multiselect and compare-and-save protections remain covered.
+
+A NEW independent synthetic profile on loopback 23159 passes eight native checks:
+semantic renames; persistent fields in multiple categories; configured multiselect
+options/descriptions; distinct highlight/image fields; manually saved global values
+retained after recoloring; only current category fields exposed; unavailable schema
+mutation with unchanged schema snapshots; independent native Comment preserved.
+Reproduce with tests/native-schema-organization-probe.js and the existing native
+harness's optional -LocationFile parameter. The original location remains default.
+This is native software verification, not normal ChatGPT category-choice acceptance.
+
+The original A-E profile remained the connector target. A read-only before/after
+comparison confirms all five PDFs' child annotations/notes unchanged and
+annota-fields.json byte-identical after installation. Original MCP configuration
+hash is unchanged. No schema fixture definitions were added to A-E.
+
+Candidate: ResearchAnnotator-dev-20261217-191210-921.xpi, 49 allowlisted members.
+SHA-256: d49a7d05071afab1f8a0e938ef7013f923b4377e7123ec2c626d39b8a27354d7.
+Native installation succeeded in the existing isolated environment. The main
+profile, published beta, update feeds and backups remain untouched. No commit/push.
+
+Live Tests 2A/2B core objectives are user-verified; no need to repeat extraction,
+creation or write preservation checks. Remaining: one no-write normal ChatGPT
+semantic-category/field-placement preview using the separate schema fixture under
+a controlled profile switch (not yet connected to ChatGPT). Verify scientific
+placement manually; deterministic checks cannot establish scientific judgment.
+Existing caption links: one native, two indexed. A read-only identity audit found
+zero exact native text+geometry matches for either indexed reference; no safe
+automatic upgrade is claimed or attempted.
+
+# Evidence preparation verification (2026-12-17)
+
+User-reported live Test 2A partially passed: two-page extraction, parameter reading,
+existing annotation reuse, configured field IDs and non-mutating preview. Original
+request ra-acceptance-2A-BJN82RIQ-v1 was not applied or repurposed. New discovery and
+planner tools still require refresh/verification through normal ChatGPT.
+
+Automated evidence: 523 Node regressions pass (zero skips), 28 Python tests pass.
+Five new Node cases cover real IDs/current values, excluded scope/malformed
+arguments, local indexing without embeddings, stale evidence and multiselect
+validation. A new adapter test verifies excluded plans never reach the native
+helper and admitted plans always force dry_run=True/existing=skip.
+
+Actual isolated native preparation probe passes nine checks: local index, real
+passage IDs, both protocol pages, existing value inspection, multi-passage preview,
+E exclusion, and unchanged native annotations, structured values and managed note.
+Executable: tests/native-evidence-preparation-probe.js through the existing native
+harness. The stdio/native executable tests/run-evidence-preparation.py takes the
+private acceptance directory and passes eight checks, including scoped discovery,
+value inspection, multiselect contract, native synthetic-figure dry-run, and
+unchanged field/evidence/native-annotation/note results. The rectangle is derived
+from the known synthetic PDF vector drawing, not invented by a model. These are
+software checks, not scientific verification and not normal ChatGPT acceptance.
+
+Candidate packaging has 49 allowlisted members; installed via native AddonManager
+in the existing isolated profile. The same connector/tunnel and native consent are
+retained. No apply, automatic grant or main-profile change was performed. Raw
+reports remain private. Final no-write figure planning is supported, but native
+creation then real-key read-back remains necessary before bridge preview can
+include that figure as existing evidence. No atomic combined transaction is claimed.
+
+# Targeted live grant correction (2026-12-17)
+
+User-reported actual normal ChatGPT preflight succeeds after connector refresh:
+four integration tools, A-E discovery, 29 synthetic/software-test items, A-D PDF
+extraction, explicit remembered native consent and local write mode. No preview or
+apply has been attempted. These observations do not establish successful describe
+or write acceptance.
+
+The 403 is an exact native-client mismatch, not an expired/missing grant. Sanitized
+inspection confirmed current A-D scope, E exclusion and the saved key's native
+appName association. Renewal tests replace the client and reject its previous
+identity; disabled/expired cases remain distinct. Adapter tests retain only known
+error codes and safe client labels. Native 10.0.11 describe now returns the precise
+mismatch, while invalid key returns 401, wrong server 412 and forged name 403.
+
+Final corrected candidate: ResearchAnnotator-dev-20261217-124802-349.xpi.
+SHA-256: 8b6e7d1f9c5a4d41fd42eac2d1ff5e1a7d158995e662f40a4e6da97f715aa86b.
+49 allowlisted members and JavaScript syntax verified; actual native AddonManager
+installation succeeded. Existing private launcher now selects that exact candidate;
+original config, backups, consent and restoration procedure remain preserved.
+No grant was automatically changed. Final regressions: 518 Node tests pass, zero
+skips, and 27 Python tests pass; documentation links/anchors and diff checks pass. Live describe success awaits the user's explicit name correction
+and normal ChatGPT call. No commit, push or publication.
+
+# Native ChatGPT integration verification (2026-12-17)
+
+Status: implemented, isolated development candidate only; no commit, push, tunnel
+activation or public release. Zotero 10.0.10 / installed MCP 0.17.5 on Windows.
+
+## Candidate and repeatable checks
+
+- Candidate: ResearchAnnotator-dev-20261217-073533-539.xpi, runtime 2.44.0-dev.1.
+- SHA-256: ab0d35b8e51cf2c1ace99153bd9cdb259221f66414807abf7f149ecb8c1a16fe.
+- 515 Node tests pass, zero skips: all 466 retained cases plus 49 new cases.
+  This includes real Edge browser fixtures; controller mocks remain identified
+  within their suites. Command: node --test --test-concurrency=1 tests/*.test.cjs
+  (expand paths with Get-ChildItem on Windows PowerShell).
+- 26 Python tests pass: 19 retained hardware-advisor and seven MCP adapter cases.
+  Command: python -B -m unittest discover -s tests -p 'test_*.py'.
+- 62 runtime/test JavaScript files pass node --check; ten root runtime XHTML/SVG
+  files parse; 262 local documentation links and 29 heading anchors pass.
+- Package allowlist: exactly 49 original flat internal paths, each matching its
+  intended source bytes. No profile, documentation, backup, credential or raw
+  diagnostic file is packaged. Added modules: evidence.js and integration.js.
+  Ten intentional changed members: bootstrap.js, card-fields.js, data-manager.js,
+  evidence-capture.js, infrastructure.js, manifest.json, preferences-data.js,
+  research-chat-ui.js, research-chat.js and research-notes.js; 37 original members
+  unchanged. This is an intentionally changed development package, not a rebuild
+  of the public beta.
+- A private temporary-index snapshot, fresh independent checkout with
+  core.autocrlf=true, and supported package-dev.ps1 build reproduce 49/49 member
+  names and SHA-256 hashes. No commit or real-index modification was required.
+- Published 2.43.0-beta.1 remains unchanged, SHA-256:
+  0ee254179983a77cbd1c784da06b15fd0d5ea4ff437c3acbdc241a379947652e.
+
+## Actual native Zotero and direct MCP evidence
+
+All data is synthetic in an independent temporary profile on loopback port 23149.
+The main profile, original research PDFs, installed live MCP launch configuration
+and Secure Tunnel remain unchanged. Test instrumentation is appended only to
+separately preserved wrapper XPIs; application resources load from the candidate.
+Native authorization tests temporarily substitute the consent decision in this
+isolated probe, then exercise real key issuance, verification, consumption and
+revocation. They do not establish human acceptance of the consent dialog.
+
+- Native AddonManager upgrade from beta to development identity/version passed.
+- Final integration probe: 37 checks passed. Real settings grant, native auth,
+  unauthorized/wrong-instance/browser rejection, preview/apply, typed fields,
+  existing annotations, Manual/Static/Automatic notes, authored blocks/identities,
+  native Comments, multiple evidence references, native figure fields and actual
+  existing-annotation-popup citation click all passed. The click selected the
+  intended figure annotation in the other PDF, not an injected preview overlay.
+- Native creation/reuse, no implicit paid AI, manual-value preservation, JSON import
+  Automatic-note refresh, conflicting pages/cross-library denial, existing Network
+  suggestion review/acceptance, receipts and both revocation layers passed.
+- Five calls through installed FastMCP and the additive adapter to isolated native
+  HTTP passed: describe, preview, apply, replay and operation lookup. All 35 upstream
+  tools remain registered alongside four additive tools. This is direct MCP testing,
+  not normal ChatGPT or tunnel acceptance.
+- Ten restart/fault preparation checks and six second-restart recovery checks
+  passed: native/structured/note/evidence/relationship persistence, durable partial
+  receipt, retained successful native creation, safe resumed save and replay.
+- All 18 existing native feature smoke checks passed on the candidate: toolbar,
+  Workspace, Chat shared conversation, settings icon, annotations, Comments,
+  fields, managed-note identity/idempotence, PDF reader and no implicit AI work.
+- Inspected an actual dark-theme native settings snapshot at 1100 x 900: the
+  optional section, native-client input, separate unchecked permissions, grant and
+  revoke controls are readable without clipping. Light-theme/new-control keyboard
+  and assistive-technology acceptance are still pending; no conformance is claimed.
+- The final exact candidate was installed successfully through native AddonManager;
+  the closed isolated profile now contains its uninstrumented XPI with matching hash.
+  All test wrappers and earlier installations remain preserved.
+- Raw reports, snapshots, fixture configuration and native debug files remain local
+  and excluded from source/package. Never share raw native debug logs: unrelated
+  Zotero diagnostics may contain library data. Path-scoped integration logging
+  suppression is regression-tested; it is not a promise to redact all Zotero logs.
+
+Native testing exposed a real duplicate cause: Zotero trims trailing whitespace in
+saved highlight text. Exact geometry matching now tolerates boundary whitespace
+only; ambiguous exact matches require explicit native identity. An initial popup
+probe also needed to await PDF viewport readiness; that was a harness timing fix.
+
+## Acceptance routing correction and restart recovery (2026-12-17)
+
+The first user preflight failed: standard tools were visible, four additive tools
+were absent, and A-E could not be found. Process inspection disproved the presumed
+restart cause: the isolated Zotero, adapter and tunnel were still running. Health
+and readiness were 200; control-plane polling succeeded, but observed stdio
+initialize/tools-list discovery remained absent. Readiness alone is insufficient.
+
+A confirmed launch defect affected standard searches: MCP 0.17.5 defaults local
+reads to SQLite and auto-detected the ordinary main data directory, independently
+of the active isolated Zotero HTTP profile. An independent standard MCP search
+failed to find A-E while native HTTP found all five. No main-library write is
+identified, but the earlier assertion that a closed main profile fully isolated
+all reads was incorrect. Stop relying on profile closure alone for this boundary.
+
+The acceptance-only private wrapper/launcher now pins both ZOTERO_BACKEND and
+ZOTERO_SEARCH_BACKEND to api, explicitly binds ZOTERO_DB_PATH to the isolated
+SQLite path for tools needing local files, fixes personal-library identity 0,
+clears inherited cloud/native credentials, and retains its separate authorization
+config. Installed packages and application/XPI bytes are unchanged. Only the
+tracked tunnel process tree was restarted; no overlapping tunnel was launched.
+With corrected settings, independent read-only stdio search finds all A-E and the
+actual adapter catalog contains 39 tools, including all four additive tools.
+This is diagnostic evidence, not tunneled/normal ChatGPT acceptance.
+
+The persisted local grant matches A-D exactly and excludes E; no permission was
+automatically renewed. The main config's original hash still matches its protected
+backup. An attempted read-only initialize at the documented OpenAI-hosted MCP URL
+returned 404 and did not establish remote discovery. The actual ChatGPT connector
+route/cached catalog still needs inspection through its existing UI/session. Do
+not create another connector or claim this gate passed from local tests.
+
+A reusable private Resume-IsolatedAcceptance.cmd / .ps1 launcher reuses the saved
+state/start script and credentials in their existing source, checks candidate
+checksum and process/port ownership, refuses another running profile, starts the
+prepared profile if stopped, and restores its exact uninstrumented candidate from
+the existing file while preserving a wrapper backup. It never seeds data or grants
+permissions. Repeated launch while healthy is idempotent. -RestartTunnel explicitly
+restarts only the verified tracked tunnel tree. It reports observed remote tool
+discovery separately from readiness. Original encrypted backup and restoration
+procedure remain preserved. All launch/log/credential files stay outside Git.
+
+Next gate: refresh the EXISTING ChatGPT connector's tools/connection, confirm it
+selects the saved tunnel, then observe tools/list in /health/mcp and verify A-E
+from that ChatGPT session. Write acceptance, final regression, restoration and
+branch commit/push remain pending; the user currently forbids commit/push.
+
+## Live acceptance handoff (2026-12-17)
+
+Temporary activation is user-approved and awaiting direct normal ChatGPT use.
+The original tunnel was stopped at entry. Its existing outbound identity and
+credential are reused; the runtime key is read only into process memory. No new
+public listener or connector is created. Native API and operator surfaces bind
+127.0.0.1:23119 and 127.0.0.1:8080; both tunnel health and readiness returned 200.
+The original MCP config is unchanged. Its Windows DPAPI-encrypted backup was
+round-trip verified in memory. An acceptance-only wrapper selects a separate MCP
+native authorization file; the main profile's credentials are never used here.
+No upstream installed package or published XPI is patched.
+
+Five synthetic two-page publications are named RA Acceptance A through E.
+A-D are explicitly granted; E is a denied structured-ingestion scope target.
+Native upstream write authorization itself is broader than this extension grant:
+negative scope tests must use the ResearchAnnotator endpoint, not bypass rejection
+through native generic mutation tools. The whole active profile contains synthetic
+fixtures only. The main profile is closed and outside this session. Existing
+synthetic fixture data remains preserved. Local permission expires after eight
+hours; native consent is still required from the user through normal ChatGPT.
+
+A/B compare partially supporting plasma results; C reports an opposing outcome
+with incompletely specified conditions; D uses another method and measurement
+frequency. None is real experimental evidence. Parameters span both pages. The
+fixtures deliberately omit information and do not justify unqualified scientific
+confirmation. A fifth file tests rejection. Existing native Comments, manual
+values and authored note paragraphs provide preservation controls.
+
+Use tests/create-integration-acceptance.py in the existing MCP PyMuPDF environment
+to reproduce PDFs in a new directory. The guarded native setup probe seeds only
+the isolated profile and stays open for user operation; its appended test wrapper
+is not the development XPI. Raw state, launch scripts, encrypted backup, synthetic
+PDFs and sensitive authorization/log files stay outside distributable source.
+The private restoration script stops only the recorded tunnel process tree,
+requires Zotero to be closed normally, preserves after-test files, restores the
+isolated settings/XPI and checks the untouched original MCP config. Restoration
+is prepared, not claimed executed while live acceptance is pending.
+
+No live ChatGPT result, permission-consent acceptance, post-acceptance regression,
+restoration completion, security sign-off or commit/push is claimed yet. Record
+actual outputs and native observations before advancing these gates. Ready-to-send
+prompts are in the development-only workflow in the existing user guide.
+
+## Remaining acceptance and scientific limitations
+
+Normal ChatGPT through the existing Secure MCP Tunnel is NOT tested. Main-library
+writes, main-profile upgrade and further live launch/tunnel changes still require approval; the temporary isolated
+activation is approved.
+The real-paper citation incident, Pang parameters/figures and Zhang/Boehler claims
+remain unverified. Synthetic geometry fixes are not scientific validation of these
+papers. Older location records deliberately fall back to page navigation until
+re-indexed with verified version-2 geometry. Other Zotero/MCP versions are gated;
+macOS/Linux and assistive-technology acceptance remain unverified. Native click and
+real Edge fixtures do not establish full accessibility or cross-platform conformance.
+
+### Normal ChatGPT acceptance procedure (temporary activation approved)
+
+1. Preserve the live MCP launch/credential configuration and close the main Zotero
+   instance only with approval. Run the synthetic isolated profile on the adapter's
+   normal loopback port 23119, preserving its current port settings for restoration.
+2. With approval, activate tools/researchannotator_mcp.py in the existing MCP Python
+   environment using the existing serve/auth/transport arguments and Secure Tunnel.
+   Do not open a new public listener or print credentials. Authorize the isolated
+   instance through native consent and grant only the synthetic selected PDFs.
+3. In ordinary ChatGPT, run the guide's example request. Verify retrieval, describe,
+   preview, apply and receipt without JSON import or manual Automatic-note refresh.
+   Inspect fields, Comments, authored blocks and Automatic/Manual/Static outcomes.
+4. Click text and figure evidence across attachments; confirm exact native selection
+   or explicitly labeled page fallback. Request several references for one claim.
+5. Replay; verify no duplicate annotations/notes/relationships. Interrupt then query
+   receipt and retry. Preserve manual values and test explicit conflict handling.
+6. Propose direct/indirect/alternative-method relationships with evidence, inspect
+   pending review, accept deliberately and verify graph navigation after restart.
+7. Revoke native and local permissions independently; confirm rejection. Restore
+   the original MCP/profile settings and live main instance, preserving backups.
+8. Only after isolated acceptance, seek separate permission for one named main-
+   library paper and actual protocol/figure scientific verification. Publication is
+   also separately gated. No live workflow is claimed complete beforehand.
+
+---
+
 # Repository reorganization verification (2026-11-23)
 
 - All 466 existing Node regressions pass, including real Edge browser fixtures; zero skips.

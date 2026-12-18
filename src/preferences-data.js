@@ -247,6 +247,18 @@
         try { paletteEditor(); }
         catch (error) { document.getElementById("annota-palette-editor").textContent = "Palette setup failed; existing data is retained: " + error.message; }
         dataManager();
+        const integration=api().integration;
+        if(integration){
+            const section=el('details'),summary=el('summary','ChatGPT / MCP integration (optional)'),status=el('p');status.setAttribute('role','status');
+            const client=input('text',integration.savedGrant()?.clientName||'Zotero MCP','Authorized native client name'),relationships=input('checkbox','','Allow evidence-grounded Network relationships');relationships.checked=false;
+            relationships.className='';const label=el('label','Allow evidence-grounded Network relationships ');label.style.display='block';label.append(relationships);const clientLabel=el('label','Native client name (must match Zotero write authorization) ');clientLabel.style.display='block';clientLabel.append(client);
+            const replacements=input('checkbox','','Allow expected-value replacement of existing fields');replacements.checked=false;replacements.className='';const replaceLabel=el('label','Allow replacement of existing fields only with an explicit matching expected value ');replaceLabel.style.display='block';replaceLabel.append(replacements);
+            const refresh=()=>{const grant=integration.savedGrant();status.textContent=integration.unavailable||(!grant?'Disabled. Native authorization is separate.':(grant.expires>Date.now()?'Enabled':'Expired')+' for native client ?'+grant.clientName+'?, '+grant.attachments.length+' selected PDFs, until '+new Date(grant.expires).toLocaleString()+'. The client name must exactly match native authorization; renewal uses the name entered above.');};
+            section.append(summary,el('p','Select PDFs/publications in Zotero, then grant field access for eight hours. Zotero native write authorization is also required. Selected paper content returned through MCP is provided to ChatGPT. This does not configure or start a tunnel.'),clientLabel,label,replaceLabel,
+                button('Allow selected PDFs',async()=>{if(!confirmAction('Allow '+client.value+' to populate configured fields in the selected PDFs? Existing values are preserved unless an explicit expected-value replacement is supplied. No deletion, file changes or paid AI generation is granted.'))return;await integration.allowSelected({relationships:relationships.checked,replaceExisting:replacements.checked,clientName:client.value});refresh();}),
+                button('Revoke integration access',()=>{integration.revoke();refresh();}),status);
+            document.getElementById('annota-data-actions').parentElement.append(section);refresh();
+        }
         const placement=api().notePresentation,mode=document.getElementById("annota-note-destination-mode");if(placement&&mode){mode.value=placement.preferences().mode;mode.addEventListener("change",()=>{const p=placement.preferences();p.mode=mode.value;placement.savePreferences(p);});}
         const jobs = api()?.backgroundJobs, host = document.getElementById("annota-background-jobs");
         if (jobs && host) {

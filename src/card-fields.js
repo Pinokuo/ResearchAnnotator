@@ -165,6 +165,7 @@ saveValues(item, patch, references, expected, metadata, { strictExpected = false
                 record.valuesByID = Object.assign({}, oldColor.valuesByID || {});
                 for (const [name, value] of Object.entries(values)) {
                         const field = Annota.fieldByName(identity, name);
+                        if(field?.id&&snapshot[key].fieldSources&&applied.has(name)&&JSON.stringify(previous.values[name])!==JSON.stringify(value))delete snapshot[key].fieldSources[field.id];
                         if (field?.scope === "global" || Object.hasOwn(globalValues, name)) globalValues[name] = value;
                         else {
                                 record.values[name] = value;
@@ -816,7 +817,13 @@ entryFor(color, global = false) {
 			.replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
 	},
 
+    evidenceLinks(form,resolved) {
+        if(typeof AnnotaEvidence==='undefined'||!form._itemIdentity)return;
+        for(const [name,entry]of Object.entries(form._fields||{}))if(!entry.ai&&entry.row)AnnotaEvidence.preview(entry.row,resolved.values?.[name],form._itemIdentity);
+    },
+
 	fill(form, resolved) {
+        this.evidenceLinks(form,resolved);
 		form._raw = Object.assign({}, resolved.values);
 		for (let name of Object.keys(form._fields)) {
 			let { f, el, ai, row } = form._fields[name];

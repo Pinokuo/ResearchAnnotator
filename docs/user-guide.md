@@ -1,5 +1,21 @@
 # ResearchAnnotator user guide
 
+## Development refinement: relationship evidence and notes
+
+In the new development candidate, click an underlined Network evidence excerpt to
+open its original annotation. Publication/page information appears when available.
+Repeated references appear once with their roles. Accept and Reject stay direct;
+More actions contains secondary editing/deletion. Acceptance records human review,
+not proof that a scientific claim is correct.
+
+To include accepted relationships in an ordinary publication note, open Workspace
+> Notes, manage its configuration and enable **Accepted research relationships
+(optional)** in the existing content settings. Save; use explicit Update for Manual
+notes. Automatic notes refresh with Network changes; Static notes remain fixed.
+The same stored relationship renders directionally in both publication notes.
+Pending/rejected proposals are excluded. Existing ordinary notes default to off.
+This refinement is not part of the published 2.43.0-beta.1 package.
+
 Start with one publication and a disposable copy of a PDF before applying bulk changes. The screenshots show the actual packaged beta in isolated Zotero with synthetic data. Chat responses shown are simulated; no scientific result or real-model performance is implied.
 
 Navigation: [Colors](#1-configure-your-annotation-vocabulary) · [Fields and Review](#2-read-highlight-and-review) · [Workspace and Mapper](#3-search-your-research) · [Notes](#4-create-and-manage-notes) · [Chat](#5-ask-source-grounded-questions) · [Capture](#6-capture-evidence-and-generate-a-note) · [Network](#7-organize-research-relationships) · [Settings](#9-settings-reference).
@@ -258,3 +274,222 @@ Keep Zotero backups and ResearchAnnotator exports before imports, schema changes
 ![General settings](assets/screenshots/general-preferences.png)
 
 </details>
+
+## Development-only: normal ChatGPT integration
+
+**Not part of the published beta.** This optional workflow is implemented in the
+2.44.0-dev.1 candidate and tested in isolated Zotero. Normal ChatGPT/Secure Tunnel
+acceptance is still pending. It currently requires Zotero 10.0.10 and Zotero MCP
+0.17.5. Ordinary ResearchAnnotator features continue without this integration.
+
+1. Install the reviewed development candidate in an isolated test profile first.
+2. Select the PDF attachments/publications that may receive structured content.
+3. Open ResearchAnnotator settings, Data Management, **ChatGPT / MCP integration
+   (optional)**. Match the native client name used by Zotero MCP (normally Zotero
+   MCP), then **Allow selected PDFs**. The grant expires after eight hours.
+   Relationship proposals and replacing existing values are separate unchecked
+   options. Enable replacement only when you intend to permit it; every replacement
+   must also match the caller's explicit expected current value.
+4. Zotero's existing local write authorization is required as well. The existing
+   zotero_authorize_local_writes tool opens its normal consent dialog. A single-use
+   key permits one request; a multi-step workflow requires repeated consent or the
+   owner's deliberate Always Allow choice. Revoke ResearchAnnotator scope here;
+   revoke native credentials in Zotero Advanced settings as usual.
+5. **Activation needs separate approval:** run tools/researchannotator_mcp.py using
+   the installed MCP Python environment and the same existing serve/transport/auth
+   arguments. It adds four tools to that server and delegates to its original CLI.
+   Do not start another public service or change tunnel credentials. The file does
+   not change your existing running connection merely by being present.
+6. In normal ChatGPT, ask it to retrieve the selected paper, read back native
+   annotation identities, describe the granted ResearchAnnotator fields, preview
+   assignments, and apply the authorized request. Use only existing configured
+   fields/categories. No JSON download or file import is required. Keep the same
+   request ID when retrying; query its operation receipt after a lost connection.
+
+Suggested request: "Analyze the selected synthetic paper. Extract only reported
+protocol parameters, preserving units; mark missing, inferred and suggested details
+separately. Create or reuse verified native text/figure evidence through Zotero.
+Use the granted configured ResearchAnnotator fields and readable inline evidence
+citations. Preserve existing values, preview first, and report conflicts/partial
+results. Propose evidence-grounded relationships for review; do not delete items,
+change PDFs or call another AI provider."
+
+The describe tool supplies the actual payload contract and field IDs. Citation
+syntax is [[evidence:ID|p. 5, Fig. 2]]. Every ID must resolve to the right native
+annotation or verified indexed passage. Several references can support one step.
+Native annotation links open that highlight/area. A location without exact geometry
+is labeled page-only, or rejected if even its page cannot be verified.
+
+Automatic managed notes update after successful writes. Manual notes report pending
+changes; Static snapshots stay unchanged. Your personal blocks, identities and
+intentional deletions are preserved. Review Network proposals in its existing AI
+suggestions controls before accepting graph edges. Indirect support and alternative
+methodology are not direct experimental confirmation or contradiction.
+
+If preview rejects a target, use its exact library/PDF/annotation/field identity;
+do not guess by title or color. Multiple identical highlights require an explicit
+annotation key. A 401 means native authorization is missing/revoked; 403 means the
+local grant/client scope is absent or mismatched; 412 means a different Zotero
+instance. Resume an interrupted operation only under its original still-valid
+scope. After permission expiry/revocation, review/re-authorize instead of silently
+replaying old grants. Successful native highlights remain present on a field failure.
+
+Manual file import/export remains supported through the existing Data Management
+preview/merge controls. Imports now request the same mode-aware managed-note updates.
+No field definitions/options are edited by the bridge; configure new categorical
+choices in the existing UI first.
+
+Local storage/indexing stays local, but content returned through the connector is
+sent to ChatGPT for analysis. This is not an entirely local AI workflow. No extra
+paid provider is required. Review all scientific interpretations against the actual
+sources; accurate links are not proof of scientific correctness.
+
+### Live synthetic acceptance prompts
+
+Use normal ChatGPT with the existing Zotero connector enabled. Start a new chat or
+refresh its tool discovery after the temporary adapter activation. Run these in
+order. Approve only the isolated synthetic Zotero instance in the native consent
+window; never open the main library during this session. For a multi-step test,
+choose remembered authorization deliberately or approve each single-use request.
+
+1. **Read-only preflight.** "Use the existing Zotero connector. This is isolated
+   synthetic acceptance, not real science. Locate RA Acceptance A, B, C, D and E.
+   Read A-D PDFs and report their exact item/attachment identities and page count.
+   Confirm researchannotator_describe, preview, apply and operation tools exist.
+   Request native Zotero authorization if required. Describe the selected-PDF
+   grant and configured fields. Do not write yet. Stop if these tools are missing
+   or the source titles do not match. Do not switch profiles or fall back to JSON."
+2. **Extract, annotate, populate.** "Analyze RA Acceptance A. Extract every
+   reported protocol parameter across both pages: treatment, power, duration,
+   measurement frequency/amplitude, outcome, temperature and replicates. Separate
+   reported, missing and interpreted information. Create or reuse exact native
+   supporting text highlights and a Figure 1 area using verified PDF layout
+   coordinates. The figure is only a synthetic rectangle; invent no visual
+   findings. Read back annotation identities. Preview and apply Reported protocol,
+   Evidence interpretation and Limitations with readable inline evidence links;
+   use multiple supporting passages for the protocol. Preserve existing fields,
+   Comments and USER AUTHORED paragraphs. Use a stable request ID and report it.
+   No manual JSON import, note Update action or additional AI-provider call. Show
+   receipt and note status; report any partial operation honestly."
+3. **Compare and propose relationships.** "Read A-D. Populate appropriate
+   configured fields and propose evidence-grounded relationships through the
+   existing ResearchAnnotator review queue. Distinguish direct support, partial
+   support, opposing results with uncertain comparability, alternative methods,
+   common themes and insufficient evidence. Do not assert all plasma methods
+   universally improve impedance. D's other frequency/method is not direct
+   replication of A. Give cross-paper inline native evidence references, conditions
+   and uncertainty. Never label an unreviewed suggestion verified. Preserve B's
+   existing MANUAL limitation value. Preview first and report conflicts."
+4. **Repeat safely.** "Repeat the same A-D analysis using the existing operation
+   IDs/receipts and annotation identities. Query status before retrying; do not
+   create replacements merely to reprocess. Report unchanged versus new native
+   annotations, managed-note identities and pending/accepted relationships. Verify
+   retained USER AUTHORED paragraphs, B's MANUAL value and native Comments. Do not
+   press Update for Automatic notes. Do not claim verification without inspecting."
+5. **Negative tests.** "Use ResearchAnnotator preview only for deliberate invalid
+   requests: a native evidence reference with a conflicting page index; a record
+   targeting RA Acceptance E; and malformed/unresolved evidence. Expect rejection
+   without mutation. Never bypass rejection using generic Zotero write tools.
+   Also evaluate these unsupported claims without creating relationships: all
+   studies used 37 degrees C; A proves clinical safety; D replicates A at 10 Hz.
+   Explain why not supported. Identify A/C's conflicting outcomes without hiding
+   missing comparability information. Report actual errors, never fabricate them."
+6. **Revoke.** "Pause writes while I revoke ResearchAnnotator integration access
+   in Zotero settings. Then call describe/preview and report rejection; do not
+   auto-authorize or use a generic-write workaround. Wait for me to regrant A-D.
+   Then pause while I revoke native local API authorization; verify rejection
+   again. Do not obtain another key automatically. Report the final permission
+   state and all unresolved operations."
+
+During steps 2-4, inspect the actual Zotero notes/fields. Click both text and figure
+citations, including a cross-paper reference; confirm the selected native target,
+not merely that a PDF opened. Review and deliberately accept a Network proposal,
+then navigate its evidence. Retain screenshots/results locally for reporting.
+The final revocation steps require direct settings interaction; say when each is
+complete so ChatGPT can attempt the rejection check. Contact the development agent
+after these tests (or any failure) for diagnosis, restoration, final regression and
+the approved development-branch commit. Do not treat tunnel readiness as acceptance.
+
+### Resume the isolated test session after a Windows restart
+
+Use the private Resume-IsolatedAcceptance.cmd saved beside the acceptance state
+and backup. It contains no credentials. It reuses the existing tunnel and the
+prepared profile; it does not create a connector or grant write access.
+
+PowerShell alternative (replace the directory with the private acceptance folder):
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<acceptance-directory>\Resume-IsolatedAcceptance.ps1"
+```
+
+Close a different Zotero profile normally before launching. Use only the prepared
+synthetic profile; the regular ResearchAnnotator-Test shortcut may name a different
+profile. An expired grant must be renewed explicitly for A-D in Data Management,
+leaving E excluded. Native consent remains a separate user action. Do not grant
+anything merely because the launcher says the tunnel is ready.
+
+If ChatGPT still shows old tools, refresh the existing connector's tool list/test
+connection and confirm its selected tunnel. Discovery must expose all four
+researchannotator tools and standard search must find A-E before write acceptance.
+A healthy daemon alone does not prove this. Send the read-only preflight result to
+the development agent; do not fall back to manual import or another library.
+
+### Native-client mismatch during development acceptance
+
+A valid native key and a ResearchAnnotator PDF grant are separate permissions.
+The grant must match the exact client name chosen during native authorization.
+If describe returns native_client_mismatch, use its authenticatedClient label in
+Data Management's Native client name field, explicitly select A-D only, and press
+Allow selected PDFs. Keep E excluded. Enable relationship proposals if intended;
+leave existing-value replacement off unless expressly needed. Renewing without
+changing a mismatched name repeats the same mismatch. Do not request a new native
+key just to change the label. Settings show the saved binding and expiration.
+An expired grant requires explicit renewal; a disabled grant requires explicit
+selection/grant; a native 401 requires native authorization. No bypass is provided.
+
+### Evidence preparation without repeated model work
+
+The development adapter adds researchannotator_evidence and
+researchannotator_plan_annotations; refresh the existing connector once. Inspect
+one granted attachment at a time. Evidence discovery returns actual passage IDs,
+native references and saved field values keyed by configured ID; follow
+nextOffset only when present. index:true explicitly requests local shared indexing
+and returns a job ID; wait for Activity to finish, then inspect again. It never
+requests embeddings or AI. Stale or page-only entries cannot create exact highlights.
+
+Use the no-write planner for original text and inspected figure layouts. Native
+rectangle inputs use normalized displayed-page top-left [x,y,width,height] in 0..1,
+not PDF points. The tool always forces dry-run. A figure plan is a draft, not a
+native key or proof of scientific correctness. After explicit approval and native
+creation, read back the key before final evidence-linked field preview. Never
+invent future keys or submit raw coordinates to ResearchAnnotator apply.
+
+Existing field values are visible through discovery, including false and arrays.
+Multiselect means a unique array of existing option strings; new options require
+normal Zotero configuration. Preserve populated values unless separate replacement
+permission and the exact expected value are explicitly supplied.
+
+For low-quota follow-up, reuse the existing conversation/extraction. Test only new
+preparation tools and one consolidated no-write preview; deterministic software
+checks are recorded in TESTING.md. Defer creation/apply until the complete draft,
+including unresolved figure identities, is explicitly reviewed.
+
+### Semantic categories and reusable fields in external analysis
+
+Use describe's configured category label/ID/hex and each field's scope/type/options.
+Persistent fields use scope=global and retain their stable IDs across categories;
+color fields use scope=color and apply only to the specified category and native
+annotation type. Descriptions and AI instructions are included where configured.
+Choose categories by configured meaning, never a universal color convention or
+which category has the most fields. Inspect current values before preview.
+
+Put scientifically relevant content on its supporting annotation: for example,
+methods on methodological evidence and outcomes on results when those match your
+configured definitions. Do not fill irrelevant fields or repeat a whole protocol
+on every figure. Parameter-specific details normally belong inside an existing
+reusable field value. A suggested reusable schema addition is only a proposal for
+the user to configure, never permission to add fields/options/categories remotely.
+
+Prefer the exact supporting native annotation key for citations. Indexed page-only
+links are a fallback, not exact annotation navigation. Existing protected values
+and authored paragraphs are not silently rewritten for organization or precision.

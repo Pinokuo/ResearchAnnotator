@@ -49,6 +49,7 @@ var AnnotaInfrastructure = {
         if(data.colorMaps){if(!this.object(data.colorMaps))throw Error('Invalid color mapping journal');for(const [id,op]of Object.entries(data.colorMaps))if(op.id!==id||!Array.isArray(op.entries)||op.entries.some(e=>!['user','group','local'].includes(e.library?.type)||typeof e.library?.id!=='string'||typeof e.key!=='string'||!/^#[0-9a-f]{6}$/.test(e.before)||!/^#[0-9a-f]{6}$/.test(e.after)||!Number.isInteger(e.pdf)||typeof e.signature!=='string'))throw Error('Invalid color mapping entry');}
         if(data.evidenceCaptures){if(!this.object(data.evidenceCaptures))throw Error('Invalid evidence capture journal');for(const [id,op]of Object.entries(data.evidenceCaptures))if(op.id!==id||!Array.isArray(op.entries)||op.entries.some(e=>!e.passage?.ref||typeof e.annotationKey!=='string'))throw Error('Invalid capture operation');}
         if(data.network){if(typeof AnnotaNetwork==='undefined')throw Error('This backup requires Knowledge Network support');AnnotaNetwork.validate(data.network);}
+        if(data.ingestion){const d=data.ingestion;if(d.version!==1||!this.object(d.operations))throw Error('Unsupported ingestion journal');for(const [id,o]of Object.entries(d.operations)){if(id!==o.requestID||!/^[A-Za-z0-9_-]{1,100}$/.test(id)||typeof o.digest!=='string'||!o.library||!Array.isArray(o.records)||o.records.length>50||!this.object(o.evidence)||!Array.isArray(o.relationships)||!['pending','running','partial','completed'].includes(o.state)||o.records.some(r=>!Array.isArray(r.changes)||typeof r.attachmentKey!=='string'||typeof r.annotationKey!=='string'))throw Error('Invalid ingestion operation');}}
         const states = ["queued", "running", "paused", "completed", "failed", "cancelled", "interrupted"];
         for (const [id, job] of Object.entries(data.jobs)) {
             if (job.id !== id || !states.includes(job.state) || typeof job.type !== "string" || typeof job.dedupe !== "string" || !this.object(job.payload)) throw Error("Invalid stored job");
@@ -623,6 +624,14 @@ var AnnotaInfrastructure = {
             const blocks=this.blocks(content),ranges=[],seen=new Set(),order=[];let active=null,labels=new Set();
             for(let i=0;i<blocks.length;i++){
                 const block=blocks[i],href=decode(block.html.match(/href=["']([^"']+)["']/)?.[1]);
+                // Editor normalization removes data attributes, but preserves these
+                // ownership links. Match every occurrence, including old duplicates;
+                // only exact known body blocks are owned. Uncertain content stays.
+                if(block.tag==="h2"&&href.includes("researchannotator-entry=")){
+                    const found=descriptors.find(d=>d.href===href&&this.canonical(d.heading?.html||"")===this.canonical(block.html));
+                    active=found?{...found,marker:true}:null;labels=new Set();
+                    if(found){const first=!seen.has(found.key);seen.add(found.key);if(first)order.push(found.key);ranges.push({start:block.start,end:block.end,key:found.key,first});continue;}
+                }else if(block.tag==="h2"&&!href.includes("annotation=")){active=null;}
                 if(block.tag==="h2"&&href.includes("annotation=")){
                     const candidates=descriptors.filter(d=>!seen.has(d.key)&&d.href===href);
                     const found=candidates.find(d=>this.canonical(d.heading?.html||"")===this.canonical(block.html))||candidates[0];
@@ -636,7 +645,7 @@ var AnnotaInfrastructure = {
                 }
                 if(active&&block.tag==="p"){
                     const field=block.html.replace(/<[^>]*>/g,"").trim().match(/^([^:]+):/)?.[1];
-                    if(active.bodySignatures.has(this.canonical(block.html))||(active.labels.has(field)&&!labels.has(field))){ranges.push({start:block.start,end:block.end,key:active.key});if(field)labels.add(field);}
+                    if(active.bodySignatures.has(this.canonical(block.html))||(!active.marker&&active.labels.has(field)&&!labels.has(field))){ranges.push({start:block.start,end:block.end,key:active.key});if(field)labels.add(field);}
                 }
             }
             // Attribute-bearing but unfamiliar legacy entries retain the conservative
@@ -806,7 +815,7 @@ var AnnotaInfrastructure = {
                 }
             }
             const compiled={ html: output.join('\n<hr>\n'), generated };
-            return config.filter?.type==='network'?AnnotaNetwork.supplement(compiled,config):compiled;
+            return config.filter?.type==='network'?AnnotaNetwork.supplement(compiled,config):config.include?.relationships===true?AnnotaNetwork.publicationSupplement(compiled,config,items):compiled;
         },
         decorateEntry(entry, item, config, parent) {
             const escape = value => String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

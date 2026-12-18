@@ -266,6 +266,7 @@ var AnnotaData = {
         if (kind === "backup") Object.assign(result.settings.prefs, result.research.definitions);
         if (typeof AnnotaInfrastructure !== "undefined" && AnnotaInfrastructure.state) {
             result.infrastructure = this.clone(AnnotaInfrastructure.state);
+            delete result.infrastructure.ingestion; // Local retry journals are not portable authority.
             delete result.infrastructure.colorMaps;for(const [id,job]of Object.entries(result.infrastructure.jobs))if(job.type==='color-map')delete result.infrastructure.jobs[id];
             if (kind !== "backup") result.infrastructure.jobs = {};
             if(kind==='settings')delete result.infrastructure.evidenceCaptures;
@@ -456,12 +457,37 @@ var AnnotaData = {
         }
         catch (error) { this._recoveryError = error.message; throw Error("Import recovery incomplete; original backup remains at " + journal.backupPath + ": " + error.message); }
     },
+    queueStructuredChanges(items) {
+        this._changedItems ||= new Map();
+        for (const item of items) if (item?.isAnnotation?.() && !item.deleted) this._changedItems.set(item.libraryID+'/'+item.key,item);
+        clearTimeout(this._changeTimer);
+        if(Annota.integration?.running)return;
+        this._changeTimer=setTimeout(()=>this.notifyStructuredChanges([]).catch(()=>log('Managed note refresh pending after structured changes')),400);
+    },
+    async notifyStructuredChanges(items) {
+        this._changedItems ||= new Map();
+        for(const item of items)if(item?.isAnnotation?.()&&!item.deleted)this._changedItems.set(item.libraryID+'/'+item.key,item);
+        clearTimeout(this._changeTimer);
+        if(AnnotaCardFields._maintenance)return [];
+        const changed=[...this._changedItems.values()];this._changedItems.clear();const seen=new Set(),results=[];
+        for(const item of changed){const id=item.libraryID+':'+item.parentID;if(seen.has(id))continue;seen.add(id);
+            try{const attachment=await Zotero.Items.getAsync(item.parentID),config=AnnotaInfrastructure.notes.pdfConfig(attachment,item.libraryID);
+                if(config.managementDisabled){results.push({attachmentKey:attachment.key,state:'intentionally-disabled'});continue;}
+                if(config.mode!=='auto'){results.push({attachmentKey:attachment.key,state:config.mode==='static'?'static-unchanged':'manual-pending'});continue;}
+                await Annota._syncPaperResearchNote({libraryID:item.libraryID,parentID:item.parentID,existingOnly:false});results.push({attachmentKey:attachment.key,state:'updated'});
+            }catch(_){results.push({state:'update-failed'});}
+        }
+        if(typeof AnnotaResearchNotes!=='undefined'){if(changed.length&&typeof AnnotaResearchNotes.refreshAutomatic==='function'){clearTimeout(AnnotaResearchNotes.timer);results.push(...await AnnotaResearchNotes.refreshAutomatic({external:true}));}else AnnotaResearchNotes.schedule();}
+        if(typeof AnnotaExplorer!=='undefined')AnnotaExplorer.invalidate();
+        return results;
+    },
     async apply(plan) {
+        if(Annota.integration?.running)throw Error("Finish external ingestion before importing");
         if (this._recoveryError) throw Error("Finish interrupted-import recovery before importing: " + this._recoveryError);
         if (typeof AnnotaInfrastructure !== "undefined" && (AnnotaInfrastructure.jobs.active.size || Object.values(AnnotaInfrastructure.state?.jobs || {}).some(job => ["queued", "running"].includes(job.state)))) throw Error("Pause or finish background operations before importing");
         if (this._busy || this._requests || Annota._fieldRequests?.size || Annota.inProgress?.size) throw Error("Finish active AI operations before importing.");
         this._busy = true; AnnotaCardFields._maintenance = true;
-        let backupPath;
+        let backupPath, outcome, changedItems=[];
         let pendingFlush = !!AnnotaCardFields._saveTimer;
         try {
             if (AnnotaCardFields._saveTimer) { clearTimeout(AnnotaCardFields._saveTimer); AnnotaCardFields._saveTimer = null; }
@@ -522,8 +548,9 @@ var AnnotaData = {
                 this._pendingJournal = false;
                 throw error;
             }
-            return { imported: checked.matched.length, conflicts: checked.conflicts.length, unmatched: checked.unmatched, backupPath,
-                message: "Imported extension state. Zotero items, native Comments and notes were not modified. Reopen preferences/readers to refresh palette controls." };
+            changedItems=checked.matched.map(record=>record.item);
+            outcome = { imported: checked.matched.length, conflicts: checked.conflicts.length, unmatched: checked.unmatched, backupPath,
+                message: "Imported extension state. Native Comments and item identities are unchanged; Automatic managed-note refresh is requested. Reopen preferences/readers to refresh palette controls." };
         }
         catch (error) { throw Error(error.message + (backupPath ? " Pre-import backup: " + backupPath : " No state was imported.")); }
         finally {
@@ -531,6 +558,8 @@ var AnnotaData = {
             if (this._pendingJournal) this._recoveryError = "Import rollback is incomplete. Restart after resolving the storage failure; the recovery journal and pre-import backup are retained.";
             if (pendingFlush && !this._pendingJournal) AnnotaCardFields.persist();
         }
+        if(outcome){try{outcome.notes=await this.notifyStructuredChanges(changedItems);}catch(_){outcome.notes=[{state:"update-failed"}];}return outcome;}
+
     }
 };
 Annota.data = AnnotaData;

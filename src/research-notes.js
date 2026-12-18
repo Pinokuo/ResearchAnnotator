@@ -4,8 +4,8 @@ var AnnotaResearchNotes = {
     explorerDialogs: new Map(),
     defaults: { publicationTitle: false, authors: false, year: false, citation: false, page: false,
         text: true, color: true, comment: true, tags: false, global: true, colorFields: true,
-        globalManual: true, globalAI: true, colorManual: true, colorAI: true, omitEmpty: true },
-    contentDefaults(type) { return { ...this.defaults, ...(type !== "pdf" ? { publicationTitle:true } : {}) }; },
+        globalManual: true, globalAI: true, colorManual: true, colorAI: true, omitEmpty: true, relationships: false },
+    contentDefaults(type) { return { ...this.defaults, ...(type !== "pdf" ? { publicationTitle:true } : {}), ...(type === "network" ? {relationships:true} : {}) }; },
     modeConfiguration(selector){
         const configs=this.configs(),matches=configs.filter(c=>AnnotaInfrastructure.notes.identity(c.library,c.scope)===selector||c.id===selector);if(!matches.length)throw Error('Select existing managed notes');if(matches.length!==1)throw Error('Select the note together with its library; this identifier exists in more than one library');return matches[0];
     },
@@ -323,16 +323,23 @@ var AnnotaResearchNotes = {
         clearTimeout(this.timer);
         this.timer = setTimeout(() => this.refreshAutomatic().catch(e => log("Research notes sync: " + e)), 1200);
     },
-    async refreshAutomatic() {
+    async refreshAutomatic({external=false}={}) {
+        if(Annota.integration?.running&&!external)return [];
+        const results=[];
         for (const config of Object.values(AnnotaInfrastructure.state.notes)) {
             if (AnnotaInfrastructure.stopping) return;
+            if(config.scope.type==='pdf'&&config.include.relationships===true&&config.mode==='auto'&&config.noteKey&&!config.managementDisabled&&!Annota._colorMappingPDFs?.size){
+                try{await AnnotaInfrastructure.notes.synchronize(config,[]);results.push({noteKey:config.noteKey,state:'updated',scope:'pdf'});}catch(error){AnnotaInfrastructure.notes.errors.set(config.id,String(error.message||error));results.push({noteKey:config.noteKey,state:'update-failed',scope:'pdf'});}continue;
+            }
             if (Annota._colorMappingPDFs?.size || config.managementDisabled || config.scope.type !== "research" || config.filter?.type === "pdf" || config.mode !== "auto" || (!config.noteKey&&!config.orphanedNoteKey)) continue;
             try {
                 const data = await this.inspect(config.sourceScope, config.filter);
                 await AnnotaInfrastructure.notes.synchronize(config, data.items);
-            } catch (error) { AnnotaInfrastructure.notes.errors.set(config.id,String(error.message||error).slice(0,2000));log("Research note protected: " + error); }
+                AnnotaInfrastructure.notes.errors.delete(config.id);results.push({noteKey:config.noteKey,state:'updated',scope:'research'});
+            } catch (error) { AnnotaInfrastructure.notes.errors.set(config.id,String(error.message||error).slice(0,2000));log("Research note protected: " + error);results.push({noteKey:config.noteKey,state:"update-failed",scope:"research"}); }
             await this.yield();
         }
+        return results;
     },
     async update(config) {
         config=await AnnotaInfrastructure.notes.recoverOrphan(config);
